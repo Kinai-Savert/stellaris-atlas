@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stellaris Atlas</title><meta name="description" content="Неофициальный русскоязычный справочник по Stellaris. Сборки кораблей, технологии, традиции, квесты и достижения."><style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:radial-gradient(ellipse at 50% 70%,#073044,#020811 65%);color:#e1ffff;font:16px system-ui}main{width:min(83vw,510px);text-align:center}h1{font-size:clamp(20px,5vw,36px);letter-spacing:.14em;text-shadow:0 0 16px #2ce6ee}progress{width:90%;height:8px;accent-color:#58f6e2}p{color:#afd3df}button{padding:10px 24px;font:inherit;color:#cfffff;background:#083342;border:1px solid #6bf6ed;border-radius:6px;cursor:pointer}</style><main><h1>STELLARIS ATLAS</h1><progress value="0" max="8"></progress><p role="status">Загружаем справочник…</p><button hidden onclick="location.reload()">Повторить</button></main><script>
+(async()=>{
+ const files=["atlas-acef72041db793dc.bin", "atlas-f9150020a47cf8c0.bin", "atlas-edb266f5ff3eb099.bin", "atlas-23f887203fceb31b.bin", "atlas-3e76f6c967b9c4a1.bin", "atlas-b748d94abb01e5b7.bin", "atlas-b2eb4b00e6b613be.bin", "atlas-f257bab6a0badbd6.bin"],p=document.querySelector('progress'),status=document.querySelector('p');p.max=files.length;
+ try{
+ const blocks=await Promise.all(files.map(async file=>{
+ const response=await fetch('./'+file);if(!response.ok)throw Error(response.status);
+ const raw=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ p.value++;status.textContent='Загружено частей '+p.value+' из '+files.length;return raw
+ }));
+ const page=await new Blob(blocks).text();
+ document.open();document.write(page);document.close()
+ }catch(e){status.textContent='Загрузка прервалась. Проверь соединение и открой страницу в современном браузере.';document.querySelector('button').hidden=false}
+})();
+</script></html>
