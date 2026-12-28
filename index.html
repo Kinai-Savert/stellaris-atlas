@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Stellaris Atlas · 4.6.2</title>
-<meta name="atlas-build" content="90b0b42285d9bd"><script>(()=>{
+<meta name="atlas-build" content="08dd02aad9fcef"><script>(()=>{
 const files={"evtZip": "atlas-56fd8d5adc570935.bin", "achZip": "atlas-ee25a253e689d709.bin", "ldZip": "atlas-66e82bd938c5bb0d.bin", "meshData": "atlas-2526c63181deec47.bin", "audio4": "atlas-53caf6c68ee074a9.mp3", "audio5": "atlas-3e08f34cc12c48d0.mp3", "sky": "atlas-6019b5087fe16749.png", "components": "atlas-dfdf03a5cecd549a.bin", "ships": "atlas-ca0e7425293bdb77.bin", "research": "atlas-63f2565a06637a49.bin", "bio": "atlas-8a2938cb5d7223fb.bin", "traditions": "atlas-8c5710fa295575df.bin", "perks": "atlas-63f2ed14beb50cfc.bin", "crises": "atlas-8d129e992d39bc44.bin", "relics": "atlas-a73542e6689823ae.bin", "precursors": "atlas-56075d51318a0053.bin", "fauna": "atlas-5b3171c5167a6b3d.bin"},tasks=new Map();
 function report(label,retry){
  let note=document.getElementById('atlasNetwork');
@@ -974,14 +974,9 @@ body.crOpen #crises{display:block!important;max-width:1400px;margin:0 auto;paddi
 #crises .crClock p,#crises .crBase p{margin-top:10px}
 #crises footer{display:block;margin-top:17px}
 @media(max-width:1050px){#crises .crBody{grid-template-columns:1fr;gap:5px}}
-@media(max-width:790px){#crises .crShell{display:flex;flex-direction:column}#crises .crList,#crises nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}#crises .crList button,#crises nav button{font-size:14px;padding:8px;gap:6px}#crises .crList img{display:none}#crises .crList small{font-size:11px}#crises .crClock,#crises .crBase{margin:6px 0;padding:5px 0}#crises .crHero:before{background:linear-gradient(0deg,#02101dfc,#02101d94)}#crises .crHero{padding-top:58px}#crises .crClock label{margin-bottom:8px}}#home #hubTop{display:grid;gap:8px;margin:0 auto clamp(12px,2vh,26px);width:min(79vw,145vh,1490px)}
-#hubTop>div,#hubTop nav,#hubTools,.hubActions,.hubLinks div,#hubDialog header,#hubFilter,.hubRow{display:flex;align-items:center;gap:8px}
-#hubTop nav{justify-content:center;background:none;position:static;padding:0;margin:0;border:0}
-#hubTop button,#hubTools button,#hubDialog button,.hubActions button{font:600 15px/1.3 Play,Arial,sans-serif;letter-spacing:0;text-transform:none;border:1px solid #255564;background:#041d29e6;color:#ade1e7;min-height:35px;padding:7px 14px;border-radius:7px;cursor:pointer}
-#hubTop [data-hopen=all]{flex:1;text-align:left;color:#b7d8df}
-#hubTop kbd{float:right;font:13px monospace;color:#8ab6c0}
-#hubTop [data-cat]{border:0;background:none;color:#9abfc9;min-height:28px;padding:5px 15px}
-#hubTop [data-cat][aria-pressed=true],#hubTop button:hover,#hubTools button:hover,#hubDialog button:hover,.hubActions button:hover{background:#0c424c;color:#7ffff7}
+@media(max-width:790px){#crises .crShell{display:flex;flex-direction:column}#crises .crList,#crises nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}#crises .crList button,#crises nav button{font-size:14px;padding:8px;gap:6px}#crises .crList img{display:none}#crises .crList small{font-size:11px}#crises .crClock,#crises .crBase{margin:6px 0;padding:5px 0}#crises .crHero:before{background:linear-gradient(0deg,#02101dfc,#02101d94)}#crises .crHero{padding-top:58px}#crises .crClock label{margin-bottom:8px}}#hubTools,.hubActions,.hubLinks div,#hubDialog header,#hubFilter,.hubRow{display:flex;align-items:center;gap:8px}
+#hubTools button,#hubDialog button,.hubActions button{font:600 15px/1.3 Play,Arial,sans-serif;letter-spacing:0;text-transform:none;border:1px solid #255564;background:#041d29e6;color:#ade1e7;min-height:35px;padding:7px 14px;border-radius:7px;cursor:pointer}
+#hubTools button:hover,#hubDialog button:hover,.hubActions button:hover{background:#0c424c;color:#7ffff7}
 #hubRun{max-width:35%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #hubTools button span{font:inherit;text-transform:none;letter-spacing:0}
 #hubTools button[aria-label="Избранное"],.hubActions .hubStar[aria-pressed=true],#hubDialog .hubStar[aria-pressed=true]{color:#ffcf78}
@@ -1012,14 +1007,132 @@ body.crOpen #crises{display:block!important;max-width:1400px;margin:0 auto;paddi
 .hubRel img{width:104px;float:left;margin-right:16px}
 .hubRel h2{margin:6px 0;color:#fbca75}
 #hubTop :focus-visible,#hubDialog :focus-visible,.hubActions :focus-visible{outline:2px solid #74fff7;outline-offset:-2px}
-@media(min-width:681px){#home h1{margin-bottom:2vh;width:min(55vw,95vh,950px)}#home #homeTiles{row-gap:1.05vh}#home #homeTiles a{height:clamp(53px,8.3vh,95px)}#home #campaignBar{margin-top:2vh}}
-@media(max-width:680px){#home #hubTop{width:min(100%,470px)}#hubTop kbd,#hubTools span{display:none}#hubTop button,#hubTop [data-cat],#hubTools button{font-size:13px;padding:6px}#hubTop nav,#hubTop>div,#hubTools{gap:4px}#hubTop nav{flex-wrap:wrap}#hubFilter{flex-wrap:wrap}#hubFilter :is(input,select){width:100%;flex-basis:100%}#hubDialog .hubStar{min-width:38px;font-size:0}#hubDialog .hubStar:before{content:'☆';font-size:22px}#hubDialog .hubStar[aria-pressed=true]:before{content:'★'}#homeBar>#hubRun{max-width:28%;font-size:12px}#homeBar{gap:4px}#homeBar a{font-size:12px;padding:6px}#hubDialog .hubRow [data-hgo]{gap:7px}.hubRow img{width:36px;height:36px}}
-#home #hubTop nav{width:100%;justify-content:center}
-#home #hubTop [data-hopen=all]{min-width:0}
+@media(max-width:680px){#home #hubTop{width:min(100%,470px)}#hubTop kbd,#hubTools span{display:none}#hubTop [data-cat],#hubTools button{font-size:13px;padding:6px}#hubTop nav,#hubTop>div,#hubTools{gap:4px}#hubTop nav{flex-wrap:wrap}#hubFilter{flex-wrap:wrap}#hubFilter :is(input,select){width:100%;flex-basis:100%}#hubDialog .hubStar{min-width:38px;font-size:0}#hubDialog .hubStar:before{content:'☆';font-size:22px}#hubDialog .hubStar[aria-pressed=true]:before{content:'★'}#homeBar>#hubRun{max-width:28%;font-size:12px}#homeBar{gap:4px}#homeBar a{font-size:12px;padding:6px}#hubDialog .hubRow [data-hgo]{gap:7px}.hubRow img{width:36px;height:36px}}
 #hubRun{min-width:0}
-@media(min-width:681px) and (max-width:1020px),(min-width:681px) and (max-height:615px){#home #homeTiles,#home #hubTop{width:94%}#home #homeTiles .tileCopy b{font-size:clamp(14px,1.85vw,18px)}#home #homeTiles .tileCopy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#home #homeTiles .tileCopy{grid-template-columns:minmax(0,1fr)}#home #homeTiles a{min-height:62px}}
 @media(max-width:680px){#home #homeTiles a{min-height:70px}#home #hubTop>div{display:grid;grid-template-columns:1fr 1fr}#home #hubTop [data-hopen=all]{grid-column:span 2}#hubTools{flex-shrink:0}#home #hubTop nav button{padding:5px}#hubDialog header{font-size:18px}#home #homeTiles .tileCopy b{font-size:16px}#home #homeTiles .tileCopy small{font-size:12px}}
-@media(max-width:680px){.hubRow b{white-space:normal;overflow-wrap:anywhere}#hubDialog .hubRow span{min-width:0}.hubRow em{max-width:100%}}#home #hubTop>div{display:flex;flex-wrap:nowrap}
+@media(max-width:680px){.hubRow b{white-space:normal;overflow-wrap:anywhere}#hubDialog .hubRow span{min-width:0}.hubRow em{max-width:100%}}
+/* Главная использует исходные логотип, фон и палитру polish.css. */
+body.atHome:not(:has(#empire:target)) :is(#rail,#campaignBar,#partyPanel,#sky){display:none}
+body.atHome:not(:has(#empire:target)){padding:0;overflow:auto}
+body.atHome:not(:has(#empire:target)) main{width:100%;margin:0;max-width:none}
+#home:has(#empire:target) :is(h1,#hubTop,#homeTiles){display:none}
+#home #hubTop{
+ display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;
+ position:relative;z-index:2;box-sizing:border-box;
+ width:min(88vw,147vh,1280px);margin:0 auto clamp(16px,2.7vh,32px);
+}
+#home #hubTop .atlasField{
+ box-sizing:border-box;display:flex;align-items:center;gap:12px;min-width:0;
+ height:44px;padding:0 15px;border:1px solid #425769;border-radius:8px;
+ background:#08131ef5;color:#bacfdd;
+}
+#home #hubTop .atlasField:focus-within{border-color:var(--aqua);box-shadow:0 0 0 1px var(--aqua);color:var(--aqua)}
+#home #hubTop svg{position:static;align-self:center;flex:none}
+#home #atlasQuery{
+ min-width:0;flex:1;background:none;color:#edf6fb;border:0;box-shadow:none;outline:0;
+ border-radius:0;height:100%;padding:0;margin:0;font:400 16px/1.3 "Segoe UI",sans-serif;
+ letter-spacing:0;text-transform:none;
+}
+#home #atlasQuery::placeholder{color:#a7bacb;opacity:1}
+#home #hubTop kbd{
+ height:24px;align-self:center;
+ display:block;float:none;color:#b1c2cf;font:14px/22px Consolas,monospace;text-align:center;
+ border:1px solid #405463;border-radius:4px;width:24px;
+}
+#home #atlasMore,#atlasMenu header button{
+ display:grid;place-items:center;position:absolute;right:0;top:0;
+ height:44px;width:44px;min-height:0;margin:0;padding:0;border:0;
+ border-radius:5px;background:none;color:#a6bbc9;box-shadow:none;
+}
+#home #atlasMore:is(:hover,:focus-visible),#atlasMenu header button:hover{color:var(--aqua);background:#102632}
+#home #atlasMatches:not([hidden]){
+ display:block;position:absolute;top:calc(100% + 6px);left:0;right:54px;
+ max-height:min(350px,49dvh);overflow-y:auto;overscroll-behavior:contain;
+ border:1px solid #405463;border-radius:8px;background:#081521;padding:5px;
+ box-shadow:0 14px 32px #0008;
+}
+#atlasMatches [role=option]{
+ cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+ min-height:46px;padding:7px 12px;gap:10px;font-size:15px;
+}
+#atlasMatches [role=option] span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#atlasMatches small{color:#9fb3c4;flex:none;font-size:12px}
+#atlasMatches [role=option]:is(:hover,[aria-selected=true]){color:var(--aqua);box-shadow:inset 3px 0 var(--aqua);background:#103038}
+#home #hubTop #atlasMore{position:static;align-self:center;border:1px solid #335569;background:#061c29e8}
+#home #hubTop #atlasMore:is(:hover,:focus-visible){color:var(--aqua);border-color:var(--aqua)}
+#home #homeTiles.hubGroups .hubGroup{margin:0;border:0;border-top:2px solid var(--tone);border-radius:8px;box-shadow:none}
+#home #homeTiles.hubGroups .hubGroup h3{margin:0;color:var(--tone);text-shadow:none}
+#home #homeTiles.hubGroups .hubGroup h3 svg{width:26px;height:26px}
+#home #homeTiles.hubGroups .hubGroup .tileCopy small,
+#home #homeTiles.hubGroups .hubGroup a i,
+#home #homeTiles.hubGroups .hubGroup a[hidden]{display:none}
+#home #homeTiles.hubGroups .hubGroup a{
+ border:0;padding:6px;min-height:44px;text-decoration:none;
+}
+#home #homeTiles.hubGroups .hubGroup a:is(:hover,:focus-visible){
+ box-shadow:inset 3px 0 var(--tone);background-color:#081c2be0;
+}
+#home #homeTiles.hubGroups .hubGroup a:is(:hover,:focus-visible) b{color:var(--tone)}
+#home #homeTiles.hubGroups .hubGroup a:focus-visible,
+#home #homeTiles .hubGroup h3 button:focus-visible,#atlasMenu :focus-visible{outline:2px solid var(--aqua);outline-offset:-2px}
+@media(min-width:971px){
+ #home h1{width:min(55vw,95vh,950px);margin-bottom:clamp(16px,3.8vh,46px)}
+ #home #homeTiles.hubGroups{max-width:1280px}
+ #home #homeTiles.hubGroups .hubGroup a{min-height:clamp(44px,6.6vh,68px)}
+ #home #homeTiles.hubGroups .hubGroup:first-child a{min-height:calc((100% - 28px)/6)}
+ #home #homeTiles.hubGroups .hubGroup:nth-child(3) a{min-height:calc((100% - 28px)/4)}
+ #home #homeTiles.hubGroups .hubGroup:last-child a{border:0;padding-left:8px}
+}
+#atlasMenu{
+ position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(540px,94vw);max-height:86dvh;overflow:auto;
+ background:#081521;color:#e6eef5;border:1px solid #345266;border-radius:10px;padding:20px;
+}
+#atlasMenu::backdrop{background:rgba(3,10,17,.76)}
+#atlasMenu header,#atlasMenu nav,#atlasMenu #skyTools{
+ position:static;inset:auto;width:auto;height:auto;padding:0;margin:0;background:none;box-shadow:none;border:0;
+}
+#atlasMenu header{display:flex;position:relative;align-items:center;min-height:44px;font:20px Play,sans-serif}
+#atlasMenu header button{right:0;top:0;font:26px/1 Arial}
+#atlasMenu nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+#atlasMenu nav a,#atlasMenu>[data-hopen],#atlasMenu>#past{
+ display:flex;align-items:center;min-height:44px;border:0;border-bottom:1px solid #1c2f3d;
+ font:400 15px/1.25 "Segoe UI",sans-serif;padding:7px;color:#e6eef5;text-decoration:none;text-align:left;
+ background:none;box-shadow:none;letter-spacing:0;text-transform:none;border-radius:0;
+}
+#atlasMenu nav a:is(:hover,:focus-visible),#atlasMenu>:is([data-hopen],#past):is(:hover,:focus-visible){box-shadow:inset 3px 0 var(--aqua);color:var(--aqua);background:#10303b}
+#atlasMenu>#past,#atlasMenu>[data-hopen]{display:inline-flex;min-width:0;float:none;width:auto;margin:8px 15px 0 0}
+#atlasMenu #skyTools{display:flex;justify-content:space-between;margin-top:12px}
+
+@media(max-width:970px){
+ #home #hubTop{width:94vw}
+ #home #homeTiles.hubGroups .hubGroup:last-child a{border:0;padding-left:6px}
+}
+@media(max-width:680px){
+ body.atHome:not(:has(#empire:target)) #home{
+  padding:24px 16px;box-sizing:border-box;min-height:100svh;height:auto;justify-content:center;
+ }
+ #home #homeTiles.hubGroups,#home #hubTop{width:min(100%,470px);max-width:100%;gap:10px}
+ #home #hubTop{margin-bottom:18px}
+ #home #hubTop .atlasField{height:44px;gap:7px;padding:0 10px}
+ #home #hubTop input#atlasQuery{font-size:15px}
+ #home #hubTop kbd{display:none}
+ #home #atlasMatches:not([hidden]){right:0}
+ #home #homeTiles.hubGroups .hubGroup{display:block;padding:0 12px}
+ #home #homeTiles .hubGroup h3 button{
+  display:flex;align-items:center;text-align:left;width:100%;gap:10px;padding:0;margin:0;
+  min-height:60px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;
+  background:none;box-shadow:none;border:0;
+ }
+ #home #homeTiles .hubGroup h3 button::after{content:"";width:7px;height:7px;margin:0 4px 4px auto;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+ #home #homeTiles .hubGroup h3 button[aria-expanded=true]::after{transform:rotate(225deg);margin:4px 4px 0 auto}
+ #home #homeTiles.hubGroups .hubGroup a{min-height:46px;padding:7px 4px}
+ #atlasMenu{margin:auto 0 0;width:100%;max-width:100%;border-radius:14px 14px 0 0}
+ #atlasMenu nav{grid-template-columns:1fr}
+}
+@media(forced-colors:active){
+ #home #hubTop .atlasField:focus-within{outline:2px solid Highlight}
+}
+#home #hubTop>div{display:flex;flex-wrap:nowrap}
 #home #hubTop nav{flex-wrap:wrap;gap:3px}
 #home #hubTop nav button{font-size:clamp(13px,1vw,16px);padding:7px 13px;border-radius:18px}
 #home #hubTop nav button[aria-pressed=true]{background:#0c3c4a;color:#a2fff5}
@@ -1229,6 +1342,137 @@ body.ancOpen #ancients{display:block!important;max-width:1400px;margin:auto;padd
 #home .hubGroup:nth-child(4){--scene:url(data:image/webp;base64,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)}
 
 #home .hubGroup:nth-child(5){--scene:url(data:image/webp;base64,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)}
+
+#rail #shortNav{max-height:none;overflow:visible}
+body.cxOpen #cxDetail :is(.qFlow,.hubLinks div){max-height:none;overflow:visible}
+#cxList,#cxDetail{overscroll-behavior-y:contain;scrollbar-gutter:stable}
+:is(#cxList,#cxDetail,#rail,#viewport,#dossier,#checklist .track>div,.hubLinks div){
+ scrollbar-color:#548799 #0c1824;
+}
+@supports selector(::-webkit-scrollbar){
+ :is(#cxList,#cxDetail,#rail,#viewport,#dossier,#checklist .track>div,.hubLinks div){
+  scrollbar-color:auto;scrollbar-width:auto;
+ }
+ :is(#cxList,#cxDetail,#rail,#viewport,#dossier,#checklist .track>div,.hubLinks div)::-webkit-scrollbar{width:8px;height:8px}
+ :is(#cxList,#cxDetail,#rail,#viewport,#dossier,#checklist .track>div,.hubLinks div)::-webkit-scrollbar-track{background:#0c1824}
+ :is(#cxList,#cxDetail,#rail,#viewport,#dossier,#checklist .track>div,.hubLinks div)::-webkit-scrollbar-thumb{background:#548799;border-radius:4px}
+ :is(#cxList,#cxDetail,#rail,#viewport,#dossier,#checklist .track>div,.hubLinks div)::-webkit-scrollbar-thumb:hover{background:#63e4cc}
+}
+#cxList{border:1px solid #285366;background:#061724;border-radius:6px;min-height:0}
+#cxDetail:focus-visible,#cxList button:focus-visible,#rail :is(a,button):focus-visible{outline:2px solid #ffcc85;outline-offset:-3px}
+#codexBook :is(button,input,select,summary):focus-visible,.tier summary:focus-visible{outline:2px solid #ffcc85;outline-offset:-2px}
+#cxReturn{display:none}
+#codexBook .cxLayout aside{min-width:0;position:static;top:auto;max-height:none}
+#codexBook #cxPick{display:none}
+#codexBook #cxList{display:block}
+@media(min-width:900px) and (min-height:560px){
+ body.cxOpen{overflow:hidden}
+ body.cxOpen main{height:100dvh;display:flex;flex-direction:column}
+ body.cxOpen #codexBook{flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:10px}
+ #codexBook .cxLayout{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+ #codexBook .cxLayout aside{min-height:0;position:relative}
+ #codexBook #cxDetail{overflow:auto;min-height:0;border-left:1px solid #254b5b}
+ .cxLayout aside.moreBelow:after{content:"";position:absolute;inset:auto 10px 1px 1px;height:24px;pointer-events:none;background:linear-gradient(transparent,#071926)}
+
+}
+@media(max-width:899.98px),(max-height:559.98px){
+ #codexBook .cxLayout{grid-template-columns:100%;margin-top:10px}
+ #codexBook #cxList,#codexBook #cxDetail{overflow:visible;scrollbar-gutter:auto;overscroll-behavior-y:auto}
+ #codexBook .cxLayout aside{display:block}
+ #codexBook .cxLayout aside>*{margin-bottom:8px}
+ #codexBook:not(.reading) #cxDetail,#codexBook.reading :is(aside,#cxReset),#codexBook:not(.reading) #cxBack{display:none}
+ #codexBook.reading #cxReturn{display:inline-flex}
+ #codexBook .toolhead{flex-wrap:wrap;gap:6px}
+ #codexBook .toolhead h2{flex-basis:100%;font-size:20px}
+ #codexBook #cxCount{font-size:13px}
+ #codexBook .toolhead button{font-size:14px;padding:8px}
+ body.cxOpen:not(.railOpen) #rail{display:none}
+ body.cxOpen #menuToggle{display:block}
+ body.cxOpen main{margin-inline:auto;width:96%}
+ body.cxOpen #homeBar{flex-wrap:wrap}
+ #cxList button{padding:10px;min-height:56px}
+ #codexBook{padding:10px}
+ #codexBook input,#codexBook select{font-size:16px}
+}
+
+
+@media screen{
+.tier{container-type:inline-size}
+/* В свёрнутом меню поровну делим остаток высоты между видимыми кнопками. */
+@media(min-width:981px) and (min-height:560px){
+ body:not(.railOpen) #rail{padding:0;display:flex;flex-direction:column;overflow-y:auto}
+ body:not(.railOpen) #rail #shortNav{display:grid;grid-auto-rows:minmax(24px,1fr);flex:1;min-height:0}
+ body:not(.railOpen) #rail :is(a,button){min-height:0;margin:0;padding:0;height:100%;justify-content:center}
+ body:not(.railOpen) #rail #railToggle{flex:none;height:var(--nav-step,40px)}
+ body:not(.railOpen) #rail :is(a,button) :is(svg,i){max-height:85%;line-height:1;font-size:min(22px,3.8dvh)}
+ body.railOpen #rail{padding-block:0}
+ body.railOpen #rail :is(a,button){min-height:36px;height:clamp(36px,5dvh,52px);margin:0;padding-block:0}
+ body.railOpen #rail b{font-size:14px;line-height:1.15}
+}
+@media(min-width:900px) and (min-height:560px){
+ #checklist .track{align-items:start}
+ #checklist .track>div{max-height:65dvh;overflow-y:auto;scrollbar-gutter:stable}
+ #checklist .track>div>h3{position:sticky;top:0;background:#071926;z-index:1}
+}
+@media(max-width:899.98px),(max-height:559.98px){
+ #research #viewport{height:auto;max-height:none;overflow-x:auto;overscroll-behavior-y:auto}
+ #research #dossier,body .hubLinks[open]>div{max-height:none;overflow:visible;overscroll-behavior:auto}
+ #checklist .track{grid-template-columns:100%}
+}
+/* Пока скрипт заполняет прогноз и совет, сохраняем место над конструктором. */
+#counter #forecast:empty{min-height:6.56em}
+#counter #advice:empty{min-height:8.43em}
+/* Скрытая до инициализации строка избранного и связей с двумя отступами. */
+#builder #hubShip[hidden]:empty + .chooser{margin-top:56px}
+@media(max-width:480px){
+ #homeBar:not(:has(#hubTools)){min-height:54px}
+ #counter #forecast:empty{min-height:9.8em}
+ #counter #advice:empty{min-height:15.82em}
+}
+.fleetSheet{font-variant-numeric:tabular-nums}
+.fleetSheet .preview img{aspect-ratio:1160/380}
+.fleetSheet td small{font-size:12px;line-height:1.45;margin:4px 0;color:#d0dfeb}
+.fleetSheet .weapon{align-items:center;gap:4px}
+.fleetSheet .weapon b{white-space:nowrap;flex:none;font-size:13px;font-variant-numeric:tabular-nums}
+.fleetSheet .gunIcon{flex:none;width:16px;height:16px}
+.fleetRole{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.fleetRole span{font:600 12px/1.45 "Segoe UI",sans-serif;border:1px solid #296266;color:#83ebdf;padding:2px 6px;border-radius:6px;background:#082a32}
+.fleetRole .support{color:#ffda99;border-color:#917340;background:#302618}
+.fleetRole .attack{color:#ffada5;border-color:#a4504d;background:#361a21}
+.fleetRole span+span{color:#e1edf6;border-color:#39536a;background:#102636}
+.fleetSheet tr:is(:hover,:focus-within) td:first-child{box-shadow:inset 3px 0 #75efe6}
+.fleetSheet details[open] summary span{display:none}
+.fleetSheet summary span{font-size:12px;color:#d0dfeb;font-weight:400}
+.fleetSheet summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:#79e3db;font-weight:600;padding:5px 0}
+.fleetSheet th:nth-child(1){width:17%}
+.fleetSheet th:nth-child(2){width:24%}
+.fleetSheet th:nth-child(3){width:18%}
+.fleetSheet th:nth-child(4){width:17%}
+.fleetSheet th:nth-child(5){width:24%}
+@container(max-width:1040px){
+ .fleetSheet,.fleetSheet tbody,.fleetSheet tr,.fleetSheet td{display:block;width:100%;min-width:0}
+ .fleetSheet{background:transparent;border:0}
+ .fleetSheet thead{display:none}
+ .fleetSheet tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
+ .fleetSheet tr{background:#071d2a;border:1px solid #255061;border-radius:10px;padding:5px}
+ .fleetSheet td{padding:9px;border:0;overflow-wrap:anywhere}
+ .fleetSheet td:first-child{border-bottom:1px solid #285366}
+ .fleetSheet td:first-child :is(strong,.role){display:inline;font-size:16px;margin-right:6px}
+ .fleetSheet .parts,.fleetSheet .note{border-top:1px solid #254454;color:#bed3dd;font-size:14px}
+ .fleetSheet .parts div{display:inline}
+ .fleetSheet .parts div+div:before{content:' → '}
+ .fleetSheet .cpu{display:inline-block;margin-right:8px}
+ .fleetSheet .weapon span{font-size:14px}
+ .fleetSheet summary{min-height:44px;padding-block:11px}
+}
+}
+@media(max-width:980px){
+ body.cxOpen:not(.railOpen) #rail{display:none}
+}
+@media(min-width:981px) and (max-height:559.98px){
+ body.cxOpen{padding-left:0}
+ body.cxOpen #menuToggle{display:block}
+}
 </style>
 <audio id="ambience" preload="none" loop src="atlas-53caf6c68ee074a9.mp3"></audio><audio id="tap" preload="none" src="atlas-3e08f34cc12c48d0.mp3"></audio><canvas id="sky" aria-hidden="true"></canvas>
 <aside id="rail"><button id="railToggle" aria-label="Развернуть меню" title="Меню">☰</button><div id="shortNav"></div></aside>
@@ -1351,7 +1595,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="homeBar"><button id="menuToggle" aria-label="Развернуть меню">☰</button><a href="#home">⌂ Главное меню</a><span>Атлас Stellaris · 4.6.2</span><a href="#empire">Моя империя</a></div>
 <section class="tool" id="models"><div class="toolhead"><h2>Корабли и биокорабли</h2><a href="#home">Главное меню ↑</a></div><p class="micro">Выбери проект или стадию роста, чтобы открыть его в конструкторе. Изображения показаны в разном масштабе.</p><div id="galleryFilters"><button data-kind="all">Все</button><button data-kind="mech">Обычные и нанитовые</button><button data-kind="life">Биокорабли</button><a href="#builder">Конструктор ↗</a><a href="#bio">Рост и оснащение биокораблей ↗</a></div><div id="gallery"></div></section>
 <section class="tool" id="ancients"></section><section class="tool" id="crises"></section><section class="tool" id="leaders">Открываю архив лидеров…</section><section class="tool" id="codexBook">
-<div class="toolhead"><h2 id="cxTitle">Справочник</h2><span id="cxCount"></span><button id="cxBack" disabled>← Назад</button><button id="cxReset">Сбросить</button></div>
+<div class="toolhead"><h2 id="cxTitle">Справочник</h2><span id="cxCount"></span><button id="cxReturn">← К списку</button><button id="cxBack" disabled>← Назад</button><button id="cxReset">Сбросить</button></div>
 <div class="cxLayout"><aside><input type="search" id="cxSearch" aria-label="Поиск"><select id="cxKind" aria-label="Фильтр"></select>
 <div class="cxPages"><button id="cxPrev" aria-label="Предыдущая страница">←</button><span id="cxPage"></span><button id="cxNext" aria-label="Следующая страница">→</button></div>
 <select id="cxPick" aria-label="Результаты"></select><div id="cxList"></div></aside>
@@ -1451,49 +1695,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section id="tier0" class="tier">
 <h2><span class="level">Старт</span>Первые корветы</h2>
 <div class="research"><p>Сними галочку автоматического создания проектов. Сохрани вариант «Перехватчик» и отправь стартовые корабли на модернизацию, если собираешься воевать.</p><p>Начни обследование систем вторым учёным. Первому поручай раскопки дома. Происхождение ускоряет обследование, изучение аномалий и раскопки на 20%.</p></div>
-<table aria-label="Первые корветы"><thead><tr><th>Проект</th><th>Секции по порядку</th><th>Оружие</th><th>Компьютер и защита</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Корвет</strong><span class="role">Первый залп</span><small>Основа</small></td><td class="parts"><div>Перехватчик</div></td><td><div class="weapon"><b class="S">3×S</b><span>Ядерные ракеты</span></div></td><td><strong class="cpu">Стандартный</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">Оставь пустым</div></td><td class="note">Сразу доступен. Три ракеты стреляют с дистанции 100 и обходят щиты. При ранней опасности пополняй флот этим проектом.</td></tr>
-<tr data-core="0"><td><strong>Корвет</strong><span class="role">Ближний бой</span></td><td class="parts"><div>Дозорный корабль</div></td><td><div class="weapon"><b class="S">2×S</b><span>Красный лазер</span></div><div class="weapon"><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Стандартный</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">Оставь пустым</div></td><td class="note">Если сосед сбивает большую часть ракет, переходи на этот вариант. Зенитка бьёт по щитам, лазеры снимают броню. Позже выбери «Рой».</td></tr></tbody></table>
+<table class="fleetSheet" aria-label="Первые корветы"><thead><tr><th>Проект</th><th>Оружие</th><th>Компьютер и защита</th><th>Секции по порядку</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Корвет</strong> <span class="role">Первый залп</span> <small>Основа</small><div class="fleetRole"><span class="range">Дистанционный</span> <span>Обход щитов</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">3×S</b><span>Ядерные ракеты</span></div></td><td><strong class="cpu">Стандартный</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">Оставь пустым</div></td><td class="parts"><div>Перехватчик</div></td><td class="note"><details open><summary aria-label="Тактика — Корвет «Первый залп». Дальность ракет 100">Тактика<span> · Дальность ракет 100</span></summary>Сразу доступен. Все три ракеты обходят щиты. Их дальность — 100. С компьютером «Рой» корвет идёт на сближение. При ранней опасности пополняй флот этим проектом.</details></td></tr>
+<tr data-core="0"><td><strong>Корвет</strong> <span class="role">Ближний бой</span><div class="fleetRole"><span class="support">Прикрытие</span> <span>Зенитное прикрытие</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Лазер" width="16" height="16" viewBox="0 0 16 16" stroke="#63e4cc" stroke-width="1.25" fill="#63e4cc" fill-opacity=".18"><path d="M2 14L12 4M8 4H16M12 0V8M9 1L15 7"/></svg><b class="S">2×S</b><span>Красный лазер</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Стандартный</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">Оставь пустым</div></td><td class="parts"><div>Дозорный корабль</div></td><td class="note"><details open><summary aria-label="Тактика — Корвет «Ближний бой». Если сбивают ракеты">Тактика<span> · Если сбивают ракеты</span></summary>Если сосед сбивает большую часть ракет, переходи на этот вариант. Зенитка бьёт по щитам, лазеры снимают броню. Позже выбери «Рой».</details></td></tr></tbody></table>
 <p class="example">50 ед. · 10 ракетных корветов</p></section>
 <section id="tier1" class="tier">
 <h2><span class="level">Уровень I</span>Форсаж и дистанция</h2>
 <div class="research"><p><b>Инженерия</b> · «Форсажные камеры» и «Термоядерные ракеты». Для фрегатов нужны «Космические торпеды». Для будущих ангаров возьми «Применение кораблей-носителей».</p><p><b>Физика</b> · «Термоядерный реактор» открывает путь к ракетам II. «Управленческий ИИ» → «Специализированные военные компьютеры» → «Система управления огнем».</p></div>
-<table aria-label="Форсаж и дистанция"><thead><tr><th>Проект</th><th>Секции по порядку</th><th>Оружие</th><th>Компьютер и защита</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Корвет</strong><span class="role">Мобильная батарея</span><small>Основа</small></td><td class="parts"><div>Перехватчик</div></td><td><div class="weapon"><b class="S">3×S</b><span>Термоядерные ракеты</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">1× Форсаж</div></td><td class="note">Обнови первый проект. Компьютер удерживает дистанцию, форсаж помогает оторваться. По мере открытия ставь ракеты III, IV и V.</td></tr>
-<tr data-core="0"><td><strong>Фрегат</strong><span class="role">Засада</span></td><td class="parts"><div>Торпедный катер</div></td><td><div class="weapon"><b class="G">1×G</b><span>Космические торпеды</span></div><div class="weapon"><b class="S">1×S</b><span>Термоядерные ракеты</span></div></td><td><strong class="cpu">Осада</strong><span class="armor">3 броня</span> · <span class="shield">2 щит.</span><div class="aux">1× Форсаж · 1× Улучшенный усилитель реактора</div></td><td class="note">Подводи к станциям и крупным целям с близкого расстояния. Дальность торпед всего 30. С маскировкой из First Contact замени одну камеру генератором маскировки и устрой засаду у выхода из гиперкоридора.</td></tr></tbody></table>
+<table class="fleetSheet" aria-label="Форсаж и дистанция"><thead><tr><th>Проект</th><th>Оружие</th><th>Компьютер и защита</th><th>Секции по порядку</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Корвет</strong> <span class="role">Мобильная батарея</span> <small>Основа</small><div class="fleetRole"><span class="range">Дистанционный</span> <span>Огонь на отходе</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">3×S</b><span>Термоядерные ракеты</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">1× Форсаж</div></td><td class="parts"><div>Перехватчик</div></td><td class="note"><details open><summary aria-label="Тактика — Корвет «Мобильная батарея». Держать дистанцию">Тактика<span> · Держать дистанцию</span></summary>Обнови первый проект. Компьютер удерживает дистанцию, форсаж помогает оторваться. По мере открытия ставь ракеты III, IV и V.</details></td></tr>
+<tr data-core="0"><td><strong>Фрегат</strong> <span class="role">Засада</span><div class="fleetRole"><span class="attack">Засада</span> <span>Против станций</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Торпеды" width="16" height="16" viewBox="0 0 16 16" stroke="#acb7ff" stroke-width="1.25" fill="#acb7ff" fill-opacity=".18"><path d="M5 5L8 1L11 5V11H5ZM5 8L2 13L6 11M11 8L14 13L10 11M8 12V15"/></svg><b class="G">1×G</b><span>Космические торпеды</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">1×S</b><span>Термоядерные ракеты</span></div></td><td><strong class="cpu">Осада</strong><span class="armor">3 броня</span> · <span class="shield">2 щит.</span><div class="aux">1× Форсаж · 1× Улучшенный усилитель реактора</div></td><td class="parts"><div>Торпедный катер</div></td><td class="note"><details open><summary aria-label="Тактика — Фрегат «Засада». Сблизиться до 30">Тактика<span> · Сблизиться до 30</span></summary>Подводи к станциям и крупным целям с близкого расстояния. Дальность торпед всего 30. С дополнением First Contact замени форсаж на генератор маскировки и сохрани усилитель реактора. Пока базовая маскировка активна, щиты отключены. Устрой засаду у выхода из гиперкоридора.</details></td></tr></tbody></table>
 <p class="example">100 ед. · 20 корветов или 12 корветов и 5 фрегатов для налёта</p></section>
 <section id="tier2" class="tier">
 <h2><span class="level">Уровень II</span>Эсминцы и ракетные рои</h2>
 <div class="research"><p><b>Инженерия</b> · «Эсминцы» ведут к крейсерам. «Термоядерные ракеты» → «Ракетные рои» для M. Для S возьми «Ракеты с антиматерией».</p><p><b>Физика</b> · «Логика саморазвития» пригодится для компьютеров III уровня технологий. «Синие лазеры» → «Дезинтеграторы» — начало пути к дуговому излучателю.</p></div>
-<table aria-label="Эсминцы и ракетные рои"><thead><tr><th>Проект</th><th>Секции по порядку</th><th>Оружие</th><th>Компьютер и защита</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Эсминец</strong><span class="role">Ракетный</span><small>Основа</small></td><td class="parts"><div>Тяжелые носовые орудия</div><div>Локатор-перехватчик</div></td><td><div class="weapon"><b class="M">1×M</b><span>Ракетный рой</span></div><div class="weapon"><b class="S">4×S</b><span>Ракеты</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">2× Форсаж</div></td><td class="note">Строй после «Ракетных роёв», если до крейсеров ещё далеко. Пока технология не выпала, пополняй корветы.</td></tr><tr data-core="0"><td><strong>Эсминец</strong><span class="role">Лазерный</span></td><td class="parts"><div>Тяжелые носовые орудия</div><div>Локатор-перехватчик</div></td><td><div class="weapon"><b class="M">1×M</b><span>Рельсотрон</span></div><div class="weapon"><b class="S">4×S</b><span>УФ-лазер</span></div></td><td><strong class="cpu">Перехват</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">2× Форсаж</div></td><td class="note">Против ПВО и брони. Рельсотрон в M снимает щиты с 75, четыре УФ-лазера в S бьют с 40. Нужны «Рельсотроны» и «УФ-лазеры». Не преследуй дальнобойные флоты через всю систему.</td></tr>
-<tr data-core="0"><td><strong>Эсминец</strong><span class="role">Прикрытие</span></td><td class="parts"><div>Носовой локатор</div><div>Кормовой локатор</div></td><td><div class="weapon"><b class="S">2×S</b><span>Ракеты</span></div><div class="weapon"><b class="P">2×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Перехват</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">1× Форсаж</div></td><td class="note">При потерях от ракет начни с одного такого корабля на 100 ед. вместимости. Против штурмовиков поставь больше зениток, против торпед — больше «Стражей».</td></tr></tbody></table>
+<table class="fleetSheet" aria-label="Эсминцы и ракетные рои"><thead><tr><th>Проект</th><th>Оружие</th><th>Компьютер и защита</th><th>Секции по порядку</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Эсминец</strong> <span class="role">Ракетный</span> <small>Основа</small><div class="fleetRole"><span class="range">Дистанционный</span> <span>Обход щитов</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="M">1×M</b><span>Ракетный рой</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">4×S</b><span>Ракеты</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">2× Форсаж</div></td><td class="parts"><div>Тяжелые носовые орудия</div><div>Локатор-перехватчик</div></td><td class="note"><details open><summary aria-label="Тактика — Эсминец «Ракетный». До открытия крейсеров">Тактика<span> · До открытия крейсеров</span></summary>Строй после «Ракетных роёв», если до крейсеров ещё далеко. Пока технология не выпала, пополняй корветы.</details></td></tr><tr data-core="0"><td><strong>Эсминец</strong> <span class="role">Лазерный</span><div class="fleetRole"><span class="attack">Ближний бой</span> <span>Против брони</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Кинетика" width="16" height="16" viewBox="0 0 16 16" stroke="#ff9886" stroke-width="1.25" fill="#ff9886" fill-opacity=".18"><path d="M6 7L11 2L14 2L14 5L9 10ZM1 10L5 6M5 15L9 11M2 14L6 10"/></svg><b class="M">1×M</b><span>Рельсотрон</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Лазер" width="16" height="16" viewBox="0 0 16 16" stroke="#63e4cc" stroke-width="1.25" fill="#63e4cc" fill-opacity=".18"><path d="M2 14L12 4M8 4H16M12 0V8M9 1L15 7"/></svg><b class="S">4×S</b><span>УФ-лазер</span></div></td><td><strong class="cpu">Перехват</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">2× Форсаж</div></td><td class="parts"><div>Тяжелые носовые орудия</div><div>Локатор-перехватчик</div></td><td class="note"><details open><summary aria-label="Тактика — Эсминец «Лазерный». Сначала снять щиты">Тактика<span> · Сначала снять щиты</span></summary>Против ПВО и брони. Рельсотрон в M снимает щиты с 75, четыре УФ-лазера в S бьют с 40. Нужны «Рельсотроны» и «УФ-лазеры». Не преследуй дальнобойные флоты через всю систему.</details></td></tr>
+<tr data-core="0"><td><strong>Эсминец</strong> <span class="role">Прикрытие</span><div class="fleetRole"><span class="support">Прикрытие</span> <span>Перехват ракет</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">2×S</b><span>Ракеты</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">2×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Перехват</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">1× Форсаж</div></td><td class="parts"><div>Носовой локатор</div><div>Кормовой локатор</div></td><td class="note"><details open><summary aria-label="Тактика — Эсминец «Прикрытие». При потерях от ракет">Тактика<span> · При потерях от ракет</span></summary>При потерях от ракет начни с одного такого корабля на 100 ед. вместимости. Против штурмовиков поставь больше зениток, против торпед — больше «Стражей».</details></td></tr></tbody></table>
 <p class="example">100 ед. · 8 ракетных эсминцев и 4 корвета</p></section>
 <section id="tier3" class="tier">
 <h2><span class="level">Уровень III</span>Крейсеры становятся основой</h2>
 <div class="research"><p><b>Инженерия</b> · «Крейсеры», «Продвинутый штурмовик» и «Квантовые ракеты». Для улучшенных форсажных камер нужны первые камеры и плазменные двигатели.</p><p><b>Физика</b> · «Расширенные боевые алгоритмы» и «Ионные дезинтеграторы». Для дальнего залпа нужны рентгеновские лазеры и космические торпеды → протонные установки. Улучшенные рельсотроны открывают кинетическую батарею.</p></div>
-<table aria-label="Крейсеры становятся основой"><thead><tr><th>Проект</th><th>Секции по порядку</th><th>Оружие</th><th>Компьютер и защита</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Крейсер</strong><span class="role">Ракетный</span><small>Основа</small></td><td class="parts"><div>Носовая батарея</div><div>Орудийная палуба</div><div>Кормовые орудия</div></td><td><div class="weapon"><b class="M">6×M</b><span>Ракетный рой</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">2× Форсаж</div></td><td class="note">Основной проект середины игры. Все шесть установок достают до 120. На IV уровне замени их на «Вихревые ракеты».</td></tr>
-<tr data-core="1"><td><strong>Крейсер</strong><span class="role">Носитель</span><small>Основа</small></td><td class="parts"><div>Носовая батарея</div><div>Ангарная палуба</div><div>Кормовые орудия</div></td><td><div class="weapon"><b class="M">3×M</b><span>Ракетный рой</span></div><div class="weapon"><b class="H">1×H</b><span>Штурмовики</span></div><div class="weapon"><b class="P">1×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">2× Форсаж</div></td><td class="note">Против корветов добавь один носитель на два ракетных крейсера. Исследуй «Продвинутый штурмовик». С улучшением ракет обнови и этот проект.</td></tr><tr data-core="0"><td><strong>Крейсер</strong><span class="role">Линейный</span></td><td class="parts"><div>Носовая батарея</div><div>Орудийная палуба</div><div>Кормовые орудия</div></td><td><div class="weapon"><b class="M">2×M</b><span>Улучшенный рельсотрон</span></div><div class="weapon"><b class="M">4×M</b><span>Рентгеновский лазер</span></div></td><td><strong class="cpu">Линия</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">2× Форсаж</div></td><td class="note">Против брони и плотной ПВО. Два улучшенных рельсотрона снимают щиты, четыре рентгеновских лазера бьют с 60. На IV уровне обнови оружие до гаусс-систем и гамма-лазеров.</td></tr>
-<tr data-core="0"><td><strong>Крейсер</strong><span class="role">Торпедный</span></td><td class="parts"><div>Носовые торпеды</div><div>Торпедная палуба</div><div>Тяжелые кормовые орудия</div></td><td><div class="weapon"><b class="G">3×G</b><span>Торпеды</span></div><div class="weapon"><b class="S">6×S</b><span>Ракеты</span></div></td><td><strong class="cpu">Осада</strong><span class="armor">6 броня</span> · <span class="shield">2 щит.</span><div class="aux">3× Форсаж</div></td><td class="note">Для боя вплотную с тяжёлыми целями. Веди отдельной группой с короткого захода. Выбирай обычные торпеды, затем бронированные и разрушительные.</td></tr>
-<tr data-core="0"><td><strong>Крейсер</strong><span class="role">Дальний залп</span></td><td class="parts"><div>Носовая артиллерия</div><div>Торпедная палуба</div><div>Кормовые орудия</div></td><td><div class="weapon"><b class="L">1×L</b><span>Кинетическая батарея</span></div><div class="weapon"><b class="G">2×G</b><span>Протонные установки</span></div><div class="weapon"><b class="S">2×S</b><span>Ракеты</span></div><div class="weapon"><b class="M">1×M</b><span>Ракетный рой</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">1× Управление огнём · 1× Усилитель реактора</div></td><td class="note">Если у врага тяжёлые корабли и сильная ПВО, начни артиллерийскую ветку здесь. Кинетика снимает щиты, протонные установки бьют по броне.</td></tr></tbody></table>
+<table class="fleetSheet" aria-label="Крейсеры становятся основой"><thead><tr><th>Проект</th><th>Оружие</th><th>Компьютер и защита</th><th>Секции по порядку</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Крейсер</strong> <span class="role">Ракетный</span> <small>Основа</small><div class="fleetRole"><span class="range">Дистанционный</span> <span>Залп до 120</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="M">6×M</b><span>Ракетный рой</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">2× Форсаж</div></td><td class="parts"><div>Носовая батарея</div><div>Орудийная палуба</div><div>Кормовые орудия</div></td><td class="note"><details open><summary aria-label="Тактика — Крейсер «Ракетный». Обход щитов">Тактика<span> · Обход щитов</span></summary>Основной проект середины игры. Все шесть установок достают до 120. На IV уровне замени их на «Вихревые ракеты».</details></td></tr>
+<tr data-core="1"><td><strong>Крейсер</strong> <span class="role">Носитель</span> <small>Основа</small><div class="fleetRole"><span class="range">Дистанционный</span> <span>Против корветов</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="M">3×M</b><span>Ракетный рой</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Авиация" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M8 1L10 7L15 11L9 10L8 14L7 10L1 11L6 7Z"/></svg><b class="H">1×H</b><span>Штурмовики</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">1×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">2× Форсаж</div></td><td class="parts"><div>Носовая батарея</div><div>Ангарная палуба</div><div>Кормовые орудия</div></td><td class="note"><details open><summary aria-label="Тактика — Крейсер «Носитель». На два ракетных крейсера">Тактика<span> · На два ракетных крейсера</span></summary>Против корветов добавь один носитель на два ракетных крейсера. Исследуй «Продвинутый штурмовик». С улучшением ракет обнови и этот проект.</details></td></tr><tr data-core="0"><td><strong>Крейсер</strong> <span class="role">Линейный</span><div class="fleetRole"><span class="range">Линейный</span> <span>Против брони</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Кинетика" width="16" height="16" viewBox="0 0 16 16" stroke="#ff9886" stroke-width="1.25" fill="#ff9886" fill-opacity=".18"><path d="M6 7L11 2L14 2L14 5L9 10ZM1 10L5 6M5 15L9 11M2 14L6 10"/></svg><b class="M">2×M</b><span>Улучшенный рельсотрон</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Лазер" width="16" height="16" viewBox="0 0 16 16" stroke="#63e4cc" stroke-width="1.25" fill="#63e4cc" fill-opacity=".18"><path d="M2 14L12 4M8 4H16M12 0V8M9 1L15 7"/></svg><b class="M">4×M</b><span>Рентгеновский лазер</span></div></td><td><strong class="cpu">Линия</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">2× Форсаж</div></td><td class="parts"><div>Носовая батарея</div><div>Орудийная палуба</div><div>Кормовые орудия</div></td><td class="note"><details open><summary aria-label="Тактика — Крейсер «Линейный». Сначала снять щиты">Тактика<span> · Сначала снять щиты</span></summary>Против брони и плотной ПВО. Два улучшенных рельсотрона снимают щиты, четыре рентгеновских лазера бьют с 60. На IV уровне обнови оружие до гаусс-систем и гамма-лазеров.</details></td></tr>
+<tr data-core="0"><td><strong>Крейсер</strong> <span class="role">Торпедный</span><div class="fleetRole"><span class="attack">Засада</span> <span>Крупные цели</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Торпеды" width="16" height="16" viewBox="0 0 16 16" stroke="#acb7ff" stroke-width="1.25" fill="#acb7ff" fill-opacity=".18"><path d="M5 5L8 1L11 5V11H5ZM5 8L2 13L6 11M11 8L14 13L10 11M8 12V15"/></svg><b class="G">3×G</b><span>Торпеды</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">6×S</b><span>Ракеты</span></div></td><td><strong class="cpu">Осада</strong><span class="armor">6 броня</span> · <span class="shield">2 щит.</span><div class="aux">3× Форсаж</div></td><td class="parts"><div>Носовые торпеды</div><div>Торпедная палуба</div><div>Тяжелые кормовые орудия</div></td><td class="note"><details open><summary aria-label="Тактика — Крейсер «Торпедный». Зайти вплотную">Тактика<span> · Зайти вплотную</span></summary>Для боя вплотную с тяжёлыми целями. Веди отдельной группой с короткого захода. Выбирай обычные торпеды, затем бронированные и разрушительные.</details></td></tr>
+<tr data-core="0"><td><strong>Крейсер</strong> <span class="role">Дальний залп</span><div class="fleetRole"><span class="range">Дистанционный</span> <span>Против тяжёлых кораблей</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Кинетика" width="16" height="16" viewBox="0 0 16 16" stroke="#ff9886" stroke-width="1.25" fill="#ff9886" fill-opacity=".18"><path d="M6 7L11 2L14 2L14 5L9 10ZM1 10L5 6M5 15L9 11M2 14L6 10"/></svg><b class="L">1×L</b><span>Кинетическая батарея</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Энергия" width="16" height="16" viewBox="0 0 16 16" stroke="#d4aaff" stroke-width="1.25" fill="#d4aaff" fill-opacity=".18"><path d="M8 1L10 6L15 5L11 9L13 14L8 11L3 14L5 9L1 5L6 6Z"/></svg><b class="G">2×G</b><span>Протонные пусковые установки</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">2×S</b><span>Ракеты</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="M">1×M</b><span>Ракетный рой</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">1× Управление огнём · 1× Усилитель реактора</div></td><td class="parts"><div>Носовая артиллерия</div><div>Торпедная палуба</div><div>Кормовые орудия</div></td><td class="note"><details open><summary aria-label="Тактика — Крейсер «Дальний залп». При сильной ПВО">Тактика<span> · При сильной ПВО</span></summary>Если у врага тяжёлые корабли и сильная ПВО, начни артиллерийскую ветку здесь. Кинетика снимает щиты, протонные установки бьют по броне.</details></td></tr></tbody></table>
 <p class="example">180 ед. · 6 ракетных крейсеров и 3 крейсера-носителя</p></section>
 <section id="tier4" class="tier">
 <h2><span class="level">Уровень IV</span>Линкоры и тяжёлая артиллерия</h2>
 <div class="research"><p><b>Инженерия</b> · «Линкоры», «Вихревые ракеты», «Ракеты-хищники». Для артиллерийской ветки изучи «Гаусс-системы» и «Кинетическую батарею», затем «Кинетическую артиллерию».</p><p><b>Физика</b> · «Фазовые дезинтеграторы» + линкоры → «Дуговые излучатели» → «Направленные дуговые излучатели». Для копья нужны линкоры и рентгеновские лазеры, затем лучевые копья и гамма-лазеры.</p></div>
-<table aria-label="Линкоры и тяжёлая артиллерия"><thead><tr><th>Проект</th><th>Секции по порядку</th><th>Оружие</th><th>Компьютер и защита</th><th>Как применять</th></tr></thead><tbody><tr data-core="0"><td><strong>Линкор</strong><span class="role">До главного калибра</span></td><td class="parts"><div>Носовые ангары</div><div>Корпус корабля-носителя</div><div>Кормовые орудия</div></td><td><div class="weapon"><b class="H">3×H</b><span>Штурмовики</span></div><div class="weapon"><b class="M">3×M</b><span>Вихревые ракеты</span></div><div class="weapon"><b class="S">2×S</b><span>Ракеты</span></div><div class="weapon"><b class="P">2×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><b class="P">2×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">3× Форсаж</div></td><td class="note">Если линкоры уже открыты, а орудия X ещё нет, против мелких целей поставь носовые ангары. После открытия излучателя замени нос.</td></tr>
-<tr data-core="1"><td><strong>Линкор</strong><span class="role">Ударный носитель</span><small>Основа</small></td><td class="parts"><div>Главный калибр</div><div>Корпус корабля-носителя</div><div>Кормовые орудия</div></td><td><div class="weapon"><b class="X">1×X</b><span>Направленный дуговой излучатель</span></div><div class="weapon"><b class="H">2×H</b><span>Штурмовики</span></div><div class="weapon"><b class="M">2×M</b><span>Вихревые ракеты</span></div><div class="weapon"><b class="S">2×S</b><span>Ракеты-хищники</span></div><div class="weapon"><b class="P">1×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">3× Форсаж</div></td><td class="note">Универсальный линкор против смешанных флотов ИИ. Начни с обычного дугового излучателя. Его дальность 150, ангары прикрывают от мелочи.</td></tr>
-<tr data-core="0"><td><strong>Крейсер</strong><span class="role">Нейтронный</span></td><td class="parts"><div>Носовая артиллерия</div><div>Торпедная палуба</div><div>Кормовые орудия</div></td><td><div class="weapon"><b class="L">1×L</b><span>Кинетическая артиллерия</span></div><div class="weapon"><b class="G">2×G</b><span>Нейтронные установки</span></div><div class="weapon"><b class="S">2×S</b><span>Ракеты-хищники</span></div><div class="weapon"><b class="M">1×M</b><span>Вихревые ракеты</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">1× Управление огнём · 1× Усилитель реактора</div></td><td class="note">Модернизируй «Дальний залп». Установки G стреляют на 45–120. Держи противника на расстоянии, особенно у выхода из гиперкоридора.</td></tr>
-<tr data-core="0"><td><strong>Линкор</strong><span class="role">Артиллерийский</span></td><td class="parts"><div>Главный калибр</div><div>Артиллерийская палуба</div><div>Кормовая артиллерия</div></td><td><div class="weapon"><b class="X">1×X</b><span>Тахионное копье</span></div><div class="weapon"><b class="L">4×L</b><span>Кинетическая артиллерия</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">3 броня</span> · <span class="shield">3 щит.</span><div class="aux">2× Управление огнём</div></td><td class="note">Против крупных кораблей с сильными щитами. Начни с лучевого копья и кинетических батарей. От корветов прикрой носителями.</td></tr></tbody></table>
+<table class="fleetSheet" aria-label="Линкоры и тяжёлая артиллерия"><thead><tr><th>Проект</th><th>Оружие</th><th>Компьютер и защита</th><th>Секции по порядку</th><th>Как применять</th></tr></thead><tbody><tr data-core="0"><td><strong>Линкор</strong> <span class="role">До главного калибра</span><div class="fleetRole"><span class="range">Дистанционный</span> <span>Против малых целей</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Авиация" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M8 1L10 7L15 11L9 10L8 14L7 10L1 11L6 7Z"/></svg><b class="H">3×H</b><span>Штурмовики</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="M">3×M</b><span>Вихревые ракеты</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">2×S</b><span>Ракеты</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">2×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">2×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">3× Форсаж</div></td><td class="parts"><div>Носовые ангары</div><div>Корпус корабля-носителя</div><div>Кормовые орудия</div></td><td class="note"><details open><summary aria-label="Тактика — Линкор «До главного калибра». Пока нет орудий X">Тактика<span> · Пока нет орудий X</span></summary>Если линкоры уже открыты, а орудия X ещё нет, против мелких целей поставь носовые ангары. Для перехода на «Ударный носитель» замени «Носовые ангары» на «Главный калибр». Вместо 1H, 1M и 2P получишь 1X под дуговой излучатель.</details></td></tr>
+<tr data-core="1"><td><strong>Линкор</strong> <span class="role">Ударный носитель</span> <small>Основа</small><div class="fleetRole"><span class="range">Дистанционный</span> <span>Смешанные флоты</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Энергия" width="16" height="16" viewBox="0 0 16 16" stroke="#d4aaff" stroke-width="1.25" fill="#d4aaff" fill-opacity=".18"><path d="M8 1L10 6L15 5L11 9L13 14L8 11L3 14L5 9L1 5L6 6Z"/></svg><b class="X">1×X</b><span>Направленный дуговой излучатель</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Авиация" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M8 1L10 7L15 11L9 10L8 14L7 10L1 11L6 7Z"/></svg><b class="H">2×H</b><span>Штурмовики</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="M">2×M</b><span>Вихревые ракеты</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">2×S</b><span>Ракеты-хищники</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">1×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">4 броня</span> · <span class="shield">2 щит.</span><div class="aux">3× Форсаж</div></td><td class="parts"><div>Главный калибр</div><div>Корпус корабля-носителя</div><div>Кормовые орудия</div></td><td class="note"><details open><summary aria-label="Тактика — Линкор «Ударный носитель». Для разных классов">Тактика<span> · Для разных классов</span></summary>Универсальный линкор против смешанных флотов ИИ. После замены носа в корпусе останутся два слота ПВО. Поставь в них один комплекс «Страж» и одну зенитную батарею. Начни с обычного дугового излучателя. Его дальность 150, ангары прикрывают от мелочи.</details></td></tr>
+<tr data-core="0"><td><strong>Крейсер</strong> <span class="role">Нейтронный</span><div class="fleetRole"><span class="range">Дистанционный</span> <span>Против брони</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Кинетика" width="16" height="16" viewBox="0 0 16 16" stroke="#ff9886" stroke-width="1.25" fill="#ff9886" fill-opacity=".18"><path d="M6 7L11 2L14 2L14 5L9 10ZM1 10L5 6M5 15L9 11M2 14L6 10"/></svg><b class="L">1×L</b><span>Кинетическая артиллерия</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Энергия" width="16" height="16" viewBox="0 0 16 16" stroke="#d4aaff" stroke-width="1.25" fill="#d4aaff" fill-opacity=".18"><path d="M8 1L10 6L15 5L11 9L13 14L8 11L3 14L5 9L1 5L6 6Z"/></svg><b class="G">2×G</b><span>Нейтронные пусковые установки</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">2×S</b><span>Ракеты-хищники</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="M">1×M</b><span>Вихревые ракеты</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">5 броня</span> · <span class="shield">3 щит.</span><div class="aux">1× Управление огнём · 1× Усилитель реактора</div></td><td class="parts"><div>Носовая артиллерия</div><div>Торпедная палуба</div><div>Кормовые орудия</div></td><td class="note"><details open><summary aria-label="Тактика — Крейсер «Нейтронный». Держать дистанцию">Тактика<span> · Держать дистанцию</span></summary>Модернизируй «Дальний залп». Установки G стреляют на 45–120. Держи противника на расстоянии, особенно у выхода из гиперкоридора.</details></td></tr>
+<tr data-core="0"><td><strong>Линкор</strong> <span class="role">Артиллерийский</span><div class="fleetRole"><span class="range">Дистанционный</span> <span>Против щитов</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Лазер" width="16" height="16" viewBox="0 0 16 16" stroke="#63e4cc" stroke-width="1.25" fill="#63e4cc" fill-opacity=".18"><path d="M2 14L12 4M8 4H16M12 0V8M9 1L15 7"/></svg><b class="X">1×X</b><span>Тахионное копье</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Кинетика" width="16" height="16" viewBox="0 0 16 16" stroke="#ff9886" stroke-width="1.25" fill="#ff9886" fill-opacity=".18"><path d="M6 7L11 2L14 2L14 5L9 10ZM1 10L5 6M5 15L9 11M2 14L6 10"/></svg><b class="L">4×L</b><span>Кинетическая артиллерия</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">3 броня</span> · <span class="shield">3 щит.</span><div class="aux">2× Управление огнём</div></td><td class="parts"><div>Главный калибр</div><div>Артиллерийская палуба</div><div>Кормовая артиллерия</div></td><td class="note"><details open><summary aria-label="Тактика — Линкор «Артиллерийский». По крупным целям">Тактика<span> · По крупным целям</span></summary>Против крупных кораблей с сильными щитами. Начни с лучевого копья и кинетических батарей. От корветов прикрой носителями.</details></td></tr></tbody></table>
 <p class="example">240 ед. · 4 линкора-носителя и 4 ракетных крейсера. Против тяжёлых целей — 2 артиллерийских линкора и 8 нейтронных крейсеров</p></section>
 <section id="tier5" class="tier">
 <h2><span class="level">Уровень V</span>Титаны и дальние походы</h2>
 <div class="research"><p><b>Инженерия</b> · После линкоров исследуй «Титаны». Для технологии «Джаггернаут» нужны линкоры и «Цитадель». На цитадели с верфью построй «Сборочную верфь линейных кораблей».</p><p>На обычных кораблях сохрани проекты IV уровня. Защитные модули доведи до нейтрониевой брони и гиперщитов, если хватает энергии.</p></div>
-<table aria-label="Титаны и дальние походы"><thead><tr><th>Проект</th><th>Секции по порядку</th><th>Оружие</th><th>Компьютер и защита</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Титан</strong><span class="role">Флагман</span><small>Основа</small></td><td class="parts"><div>Нос титана</div><div>Корпус титана</div><div>Корма титана</div></td><td><div class="weapon"><b class="T">1×T</b><span>Гибельный луч</span></div><div class="weapon"><b class="L">6×L</b><span>Кинетическая артиллерия</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">7 броня</span> · <span class="shield">5 щит.</span><div class="aux">2× Управление огнём · 1× Форсаж</div></td><td class="note">Аура «Сеть наведения» даёт +10 к слежению. При нескольких титанах в одном бою возьми на второй «Квантовый дестабилизатор» для снижения скорострельности врага на 10%.</td></tr>
-<tr data-core="0"><td><strong>Джаггернаут</strong><span class="role">Мобильная верфь</span></td><td class="parts"><div>Джаггернаут</div></td><td><div class="weapon"><b class="X">2×X</b><span>Направленный дуговой излучатель</span></div><div class="weapon"><b class="H">6×H</b><span>Штурмовики</span></div><div class="weapon"><b class="M">5×M</b><span>Вихревые ракеты</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">12 броня</span> · <span class="shield">9 щит.</span><div class="aux">2× Накопитель щитов · 1× Усилитель щитов · 1× Реактивная броня</div></td><td class="note">Аура «Система захвата цели» даёт +40% к дальности оружия союзников в системе. Веди отдельным соединением за основным флотом.</td></tr></tbody></table>
+<table class="fleetSheet" aria-label="Титаны и дальние походы"><thead><tr><th>Проект</th><th>Оружие</th><th>Компьютер и защита</th><th>Секции по порядку</th><th>Как применять</th></tr></thead><tbody><tr data-core="1"><td><strong>Титан</strong> <span class="role">Флагман</span> <small>Основа</small><div class="fleetRole"><span class="support">Поддержка</span> <span>Поддержка аурой</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Тяжёлый луч" width="16" height="16" viewBox="0 0 16 16" stroke="#79f5e1" stroke-width="1.25" fill="#79f5e1" fill-opacity=".18"><path d="M8 1L10 6L15 8L10 10L8 15L6 10L1 8L6 6Z"/></svg><b class="T">1×T</b><span>Гибельный луч</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Кинетика" width="16" height="16" viewBox="0 0 16 16" stroke="#ff9886" stroke-width="1.25" fill="#ff9886" fill-opacity=".18"><path d="M6 7L11 2L14 2L14 5L9 10ZM1 10L5 6M5 15L9 11M2 14L6 10"/></svg><b class="L">6×L</b><span>Кинетическая артиллерия</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">7 броня</span> · <span class="shield">5 щит.</span><div class="aux">2× Управление огнём · 1× Форсаж</div></td><td class="parts"><div>Нос титана</div><div>Корпус титана</div><div>Корма титана</div></td><td class="note"><details open><summary aria-label="Тактика — Титан «Флагман». Подобрать ауру">Тактика<span> · Подобрать ауру</span></summary>Аура «Сеть наведения» даёт +10 к слежению. При нескольких титанах в одном бою возьми на второй «Квантовый дестабилизатор» для снижения скорострельности врага на 10%.</details></td></tr>
+<tr data-core="0"><td><strong>Джаггернаут</strong> <span class="role">Мобильная верфь</span><div class="fleetRole"><span class="support">Поддержка</span> <span>Поддержка флота</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Энергия" width="16" height="16" viewBox="0 0 16 16" stroke="#d4aaff" stroke-width="1.25" fill="#d4aaff" fill-opacity=".18"><path d="M8 1L10 6L15 5L11 9L13 14L8 11L3 14L5 9L1 5L6 6Z"/></svg><b class="X">2×X</b><span>Направленный дуговой излучатель</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Авиация" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M8 1L10 7L15 11L9 10L8 14L7 10L1 11L6 7Z"/></svg><b class="H">6×H</b><span>Штурмовики</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="M">5×M</b><span>Вихревые ракеты</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">12 броня</span> · <span class="shield">9 щит.</span><div class="aux">2× Накопитель щитов · 1× Усилитель щитов · 1× Реактивная броня</div></td><td class="parts"><div>Джаггернаут</div></td><td class="note"><details open><summary aria-label="Тактика — Джаггернаут «Мобильная верфь». Держать в тылу">Тактика<span> · Держать в тылу</span></summary>Аура «Система захвата цели» даёт +40% к дальности оружия союзников в системе. Веди отдельным соединением за основным флотом.</details></td></tr></tbody></table>
 <p class="example">320 ед. · 1 титан, 4 линкора-носителя и 4 ракетных крейсера</p></section>
 <section id="tier6" class="tier">
 <h2><span class="level">DLC</span>Археология и наниты</h2>
 <div class="research"><p>Эти варианты открываются по ходу партии. Выпадение наноракет зависит от находок и исследований.</p><p>Нанитовые корабли требуют пути нанотехнологий из The Machine Age. Если этот путь недоступен, используй проекты на обычных корпусах.</p></div>
-<table aria-label="Археология и наниты"><thead><tr><th>Проект</th><th>Секции по порядку</th><th>Оружие</th><th>Компьютер и защита</th><th>Как применять</th></tr></thead><tbody><tr data-core="0"><td><strong>Корвет</strong><span class="role">Археотехнологии</span></td><td class="parts"><div>Перехватчик</div></td><td><div class="weapon"><b class="S">3×S</b><span>Древняя система наноракетного огня</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">1× Форсаж</div></td><td class="note">Если нашёл технологию и есть запас малых артефактов, собери ударную группу. Наноракеты обходят щиты и броню до учёта усиления защиты. Заложи артефакты и на восполнение потерь.</td></tr>
-<tr data-core="0"><td><strong>Нанитовый роевик</strong><span class="role">Превосходная лавина</span></td><td class="parts"><div>Носитель</div></td><td><div class="weapon"><b class="H">1×H</b><span>Штурмовики</span></div></td><td><strong class="cpu">Авианосец</strong>Нет слотов защиты<div class="aux">1× Форсаж</div></td><td class="note">Только при нанитном вознесении. После традиции «Превосходная лавина» строй массово при стабильном притоке нанитов. У секции нет ячеек защиты.</td></tr>
-<tr data-core="0"><td><strong>Нанитовый запретитель</strong><span class="role">Нанитовые аугментации</span></td><td class="parts"><div>Носитель</div></td><td><div class="weapon"><b class="L">1×L</b><span>Кинетическая артиллерия</span></div><div class="weapon"><b class="H">4×H</b><span>Штурмовики</span></div><div class="weapon"><b class="P">1×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">1× Форсаж</div></td><td class="note">Открывается традицией «Нанитовые аугментации». Используй как тяжёлый носитель с ПВО в нанитовом флоте.</td></tr></tbody></table>
+<table class="fleetSheet" aria-label="Археология и наниты"><thead><tr><th>Проект</th><th>Оружие</th><th>Компьютер и защита</th><th>Секции по порядку</th><th>Как применять</th></tr></thead><tbody><tr data-core="0"><td><strong>Корвет</strong> <span class="role">Археотехнологии</span><div class="fleetRole"><span class="range">Дистанционный</span> <span>Удар по корпусу</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Ракеты" width="16" height="16" viewBox="0 0 16 16" stroke="#8dc7ff" stroke-width="1.25" fill="#8dc7ff" fill-opacity=".18"><path d="M5 8L10 3L14 2L13 6L8 11L8 14L5 11L2 8ZM2 14L5 11"/></svg><b class="S">3×S</b><span>Древняя система наноракетного огня</span></div></td><td><strong class="cpu">Артиллерия</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">1× Форсаж</div></td><td class="parts"><div>Перехватчик</div></td><td class="note"><details open><summary aria-label="Тактика — Корвет «Археотехнологии». Нужны малые артефакты">Тактика<span> · Нужны малые артефакты</span></summary>Если нашёл технологию и есть запас малых артефактов, собери ударную группу. Наноракеты обходят щиты и броню до учёта усиления защиты. Заложи артефакты и на восполнение потерь.</details></td></tr>
+<tr data-core="0"><td><strong>Нанитовый роевик</strong> <span class="role">Превосходная лавина</span><div class="fleetRole"><span class="range">Дистанционный</span> <span>Массовый запуск</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Авиация" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M8 1L10 7L15 11L9 10L8 14L7 10L1 11L6 7Z"/></svg><b class="H">1×H</b><span>Штурмовики</span></div></td><td><strong class="cpu">Авианосец</strong>Нет слотов защиты<div class="aux">1× Форсаж</div></td><td class="parts"><div>Носитель</div></td><td class="note"><details open><summary aria-label="Тактика — Нанитовый роевик «Превосходная лавина». Строить массово">Тактика<span> · Строить массово</span></summary>Только при нанитном вознесении. После традиции «Превосходная лавина» строй массово при стабильном притоке нанитов. У секции нет ячеек защиты.</details></td></tr>
+<tr data-core="0"><td><strong>Нанитовый запретитель</strong> <span class="role">Нанитовые аугментации</span><div class="fleetRole"><span class="support">Прикрытие</span> <span>Прикрытие ПВО</span></div></td><td><div class="weapon"><svg class="gunIcon" role="img" aria-label="Кинетика" width="16" height="16" viewBox="0 0 16 16" stroke="#ff9886" stroke-width="1.25" fill="#ff9886" fill-opacity=".18"><path d="M6 7L11 2L14 2L14 5L9 10ZM1 10L5 6M5 15L9 11M2 14L6 10"/></svg><b class="L">1×L</b><span>Кинетическая артиллерия</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="Авиация" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M8 1L10 7L15 11L9 10L8 14L7 10L1 11L6 7Z"/></svg><b class="H">4×H</b><span>Штурмовики</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">1×P</b><span>Комплекс «Страж»</span></div><div class="weapon"><svg class="gunIcon" role="img" aria-label="ПВО" width="16" height="16" viewBox="0 0 16 16" stroke="#ffcc85" stroke-width="1.25" fill="#ffcc85" fill-opacity=".18"><path d="M2 2L6 6M10 10L14 14M2 14L6 10M10 6L14 2M8 6A2 2 0 1 1 7.99 6"/></svg><b class="P">1×P</b><span>Зенитная батарея</span></div></td><td><strong class="cpu">Авианосец</strong><span class="armor">2 броня</span> · <span class="shield">1 щит.</span><div class="aux">1× Форсаж</div></td><td class="parts"><div>Носитель</div></td><td class="note"><details open><summary aria-label="Тактика — Нанитовый запретитель «Нанитовые аугментации». Тяжёлый носитель">Тактика<span> · Тяжёлый носитель</span></summary>Открывается традицией «Нанитовые аугментации». Используй как тяжёлый носитель с ПВО в нанитовом флоте.</details></td></tr></tbody></table>
 </section>
 <section id="evidence"><h2>Какой флот собрать в 4.6.2</h2>
 <div class="tips">
@@ -3042,7 +3286,7 @@ const arr=Array.isArray,vals=(a,k)=>a.filter(r=>r[0]===k).map(r=>r[2]),one=(a,k)
 let D,A,loading,rows=[],E=Object.create(null),tab='',seq=0,all=[],trail=[],key='',bookmarks=new Set();
 const memkey='stellaris-462-achievements-manual';
 try{bookmarks=new Set(JSON.parse(localStorage.getItem(memkey)||'[]'))}catch{}
-const state={events:{q:'',filter:'visible',sel:'machine_age.4210'},achievements:{q:'',filter:'all',sel:'176'}};
+const state={events:{q:'',filter:'visible',sel:''},achievements:{q:'',filter:'all',sel:''}};
 function decode(id){return window.atlasRead(id)}
 const words={
 possible:'Условия доступности',happened:'Проверка для получения',pre_triggers:'Предварительная проверка',trigger:'Когда доступно',allow:'Можно выбрать, если',exclusive_trigger:'Исключительное условие',immediate:'Сразу при запуске',after:'После выбора',hidden_effect:'Скрытые последствия',effect:'Результат',custom_tooltip:'Подсказка игры',tooltip:'Подсказка игры',response_text:'Ответ',limit:'При условии',if:'Если',else_if:'Иначе, если',else:'Иначе',OR:'Любое из условий',NOR:'Ни одно из условий',AND:'Все условия',NOT:'Исключить',NAND:'Не все одновременно',owner:'Владелец',root:'Источник',from:'Отправитель',prev:'Предыдущий объект',solar_system:'Система',planet:'Планета',capital_scope:'Столица',country:'Государство',leader:'Лидер',fleet:'Флотилия',ship:'Корабль',target:'Цель',who:'Кому',random:'Случайный исход',random_list:'Случайные исходы',chance:'Шанс, %',modifier:'Модификатор',factor:'Множитель',weight:'Вес',ai_chance:'Вес выбора ИИ',base:'Базовое значение',days:'Дней',months:'Месяцев',years:'Лет',random_days:'Дополнительных дней до',mean_time_to_happen:'Среднее время ожидания',add_resource:'Изменение запаса',add_monthly_resource_mult:'Награда от месячного дохода',resource:'Ресурс',value:'Значение',mult:'Множитель',min:'Минимум',max:'Максимум',amount:'Количество',count:'Число',add_modifier:'Добавить модификатор',remove_modifier:'Убрать модификатор',add_deposit:'Добавить залежи',add_tech_progress:'Прогресс исследования',add_research_option:'Открыть исследование',give_technology:'Выдать технологию',tech:'Технология',has_technology:'Изучена технология',has_tradition:'Традиция',has_active_tradition:'Действующая традиция',has_ascension_perk:'Бонус за стремление',has_civic:'Гражданская модель',has_valid_civic:'Действующая гражданская модель',has_origin:'Происхождение',has_ethic:'Принцип',has_trait:'Признак',is_machine_empire:'Машинный разум',is_hive_empire:'Коллективный разум',is_gestalt:'Гештальт',is_nomadic:'Кочевники',is_ai:'Управляет ИИ',is_ironman:'Стальная воля',is_country_type:'Тип государства',is_planet_class:'Класс планеты',is_megastructure_type:'Тип мегасооружения',has_surveyed_class:'Исследован класс',has_relic:'Есть реликвия',add_relic:'Получить реликвию',create_leader:'Создать лидера',kill_leader:'Гибель лидера',kill_pop_group:'Гибель поселений',destroy_fleet:'Уничтожение флотилии',destroy_ship:'Уничтожение корабля',damage_ship:'Урон кораблю',create_fleet:'Создание флотилии',create_ship:'Создание корабля',add_experience:'Опыт',add_opinion_modifier:'Изменение мнения',add_trust:'Доверие',create_situation:'Начать инцидент',situation_progress:'Прогресс инцидента',add_situation_progress:'Изменение прогресса',enable_special_project:'Открыть спецпроект',on_success:'При успехе',on_fail:'При провале',on_cancel:'При отмене',on_start:'При запуске',days_to_research:'Длительность в днях',requirements:'Требования',begin_event_chain:'Начать цепочку',end_event_chain:'Завершить цепочку',has_event_chain:'Активная цепочка',set_next_astral_rift_event:'Следующее событие',has_monthly_income:'Месячный доход',resource_stockpile_compare:'Запас ресурса',num_owned_planets:'Количество колоний',any_owned_planet:'Своя планета',any_owned_species:'Среди своих видов',any_controlled_fleet:'Среди подконтрольных флотилий',any_owned_megastructure:'Среди своих мегасооружений',has_virtual_species_trait:'Виртуальный вид',pop_amount:'Поселения',fleet_size:'Размер флотилии',check_variable:'Проверка счётчика',set_variable:'Установить счётчик',change_variable:'Изменить счётчик',which:'Название',text:'Текст',name:'Название',yes:'Да',no:'Нет',always:'Всегда',is_triggered_only:'Запускается по вызову',fire_only_once:'Один раз',has_unlocked_all_traditions:'Все традиции открыты',energy:'Энергия',minerals:'Минералы',alloys:'Сплавы',food:'Пища',influence:'Влияние',unity:'Единство',consumer_goods:'Товары массового спроса',physics_research:'Физика',society_research:'Общество',engineering_research:'Инженерия',project:'Спецпроект',situations:'Инцидент',anomalies:'Аномалия',on_actions:'Игровой триггер',archaeological_site_types:'Раскопки',astral_rifts:'Астральный разлом',ascension_perks:'Бонус за стремление',traditions:'Традиции',technology:'Технология',decisions:'Решение',relics:'Реликвия',has_leviathans:'Leviathans',has_infernals:'Infernals',has_aquatics:'Aquatics',has_necroids:'Necroids',has_lithoids:'Lithoids',has_plantoids:'Plantoids',has_toxoids:'Toxoids',has_shroud_dlc:'Shadows of the Shroud',has_paragon_dlc:'Galactic Paragons',has_machine_age_dlc:'The Machine Age',has_astral_planes_dlc:'Astral Planes',has_biogenesis_dlc:'BioGenesis',has_force_of_will_dlc:'Force of Will',has_overlord_dlc:'Overlord',has_first_contact_dlc:'First Contact',has_nomads_dlc:'Nomads',has_cosmic_storms_dlc:'Cosmic Storms',has_grand_archive_dlc:'Grand Archive',ACKNOWLEDGED:'Ясно',OK:'Хорошо'};
@@ -3476,16 +3720,17 @@ function links(ids,heading){
  const labels=items.map(i=>{const e=E[i],name=e.name,n=(counts.get(name)||0)+1;counts.set(name,n);return name+(n>1?' · вариант '+n:'')});
  return '<div class="cxRoute">'+caption(heading)+(items.length===1?btn(items[0],labels[0]):'<select aria-label="'+esc(heading)+'" data-journey><option value="">Выбери событие ('+items.length+')</option>'+items.map((id,i)=>'<option value="'+esc(id)+'">'+say(labels[i])+'</option>').join('')+'</select>')+'</div>'
 }
+const virtualChoice='machine_age.4400';
 function achievementView(a){window.pilotRecent?.("a:"+a.id,a.name);
  locals={};
  const req=one(a.body,'possible')||[],tags=req.map(([k])=>k==='NOT'?'Исключи происхождение «Расколотое кольцо»':k==='is_secret_societies_empire'?'Империя с тайными обществами':words[k]).filter(Boolean);
  const guide=a.guide.replace(/ В событии enclave\..*$/,'').replace(/ в federations\.10401/,'').replace(/ Для зачёта нужен исход astral_planes\..*$/,'');
- const steps=a.id===19?['Изучи минимум 15 редких технологий за одну партию.','Увеличь число вариантов исследования. При выборе следующей технологии ищи редкие карты.']:a.id===176?['Выбери путь развития.','Проверь все свои виды, включая меньшинства. У каждого должен быть признак «Виртуальный».','Сохрани население империи выше нуля. Физических поселений быть не должно.']:guide.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z])/);
+ const steps=a.id===19?['Изучи минимум 15 редких технологий за одну партию.','Увеличь число вариантов исследования. При выборе следующей технологии ищи редкие карты.']:a.id===176?['Выбери один из двух путей.','Проверь все виды в империи, включая меньшинства. У каждого должен быть признак «Виртуальный».','В империи должен остаться хотя бы один житель.']:guide.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z])/);
  const answers=a.events.map(id=>[id,E[id]?.opts.find(o=>one(o,'set_country_flag')==='synth_virtual')]).filter(v=>v[1]&&!E[v[0]].hidden);
- const related=a.id===176&&answers.length?'<div class="cxRoute">'+btn('machine_age.4400','Новая форма · выбор машинного разума')+caption('Синтетическое общество')+'<p>Для синтетического пути найди свой вариант ответа. Он доступен, если поддержка виртуализации не ниже поддержки физических тел.</p><select data-journey aria-label="Ответ в событии"><option value="">Выбери текст ответа для своей версии события</option>'+answers.map(([id,o])=>'<option value="'+esc(id)+'">'+say(names(vals(o,'name'))[0])+'</option>').join('')+'</select></div>':links(a.events,'Связанные события');
- return '<header class="cxHero"><img src="'+a.pic+'" alt=""><div>'+caption('Достижение Steam  /  '+a.id)+'<h3>'+esc(a.name)+'</h3><div>'+esc(a.desc)+'</div></div></header>'+
+ const related=a.id===176&&answers.length?'<div class="cxRoute">'+btn(virtualChoice,E[virtualChoice].name+' · выбор пути на IV этапе')+caption('Синтетическое общество')+'<p>Для синтетического пути найди свой вариант ответа. Он доступен, если поддержка виртуализации не ниже поддержки физических тел.</p><select data-journey aria-label="Ответ в событии"><option value="">Выбери текст ответа для своей версии события</option>'+answers.map(([id,o])=>'<option value="'+esc(id)+'">'+say(names(vals(o,'name'))[0])+'</option>').join('')+'</select></div>':links(a.events,'Связанные события');
+ return '<header class="cxHero"><img src="'+a.pic+'" alt=""><div>'+caption('Достижение Steam  /  '+a.id)+'<h3>'+esc(a.name)+'</h3><div>'+(a.id===176?'Описание Steam — ':'')+esc(a.desc)+'</div></div></header>'+
  '<div class="cxMeta"><span>'+tags.map(t=>'<b>'+esc(t)+'</b>').join(' ')+'</span><label class="cxCheck"><input id="cxDone" type="checkbox" '+(bookmarks.has(a.id)?'checked':'')+'>Получено</label></div>'+
- '<h5>Как получить</h5><ol class="cxSteps">'+steps.map((s,i)=>'<li>'+(a.id===176&&!i?'<b>Машинный разум</b> · На IV этапе «Преобразования» выбери «Перейти в виртуальный мир» и заверши ветку «Виртуальность».<br><b>Синтетики</b> · Выбери виртуальный исход в «Синтетическом обществе».':say(s))+'</li>').join('')+'</ol>'+related+
+ '<h5>Как получить</h5><ol class="cxSteps">'+steps.map((s,i)=>'<li>'+(a.id===176&&!i?'<b>Машины</b> · На IV этапе «Преобразования» выбери «'+esc(D.loc['machine_age.4400.c'].replace(/\.$/,''))+'» и заверши ветку «Виртуальность».<br><b>Синтетики</b> · Выбери виртуальный исход в «Синтетическом обществе».':say(s))+'</li>').join('')+'</ol>'+related+
  '<div class="cxFoot">Отметки сохраняются только в этом браузере. <a href="https://steamcommunity.com/achievements/281990?l=russian" target="_blank" rel="noopener">Открыть Steam ↗</a></div>'
 }
 
@@ -3821,7 +4066,7 @@ function eventView(e){window.pilotRecent?.("e:"+e.id,e.name);
   return '<article class="cxOption"><h4><i>'+(i+1)+'</i>'+say(nm)+'</h4>'+(requires?'<div class="qReq">'+caption('Что нужно')+requires+'</div>':'<div class="qFree">Без отдельных требований к ответу</div>')+'<div class="qOut">'+caption('Что произойдёт')+(out||'<span class="cxSoft">'+none+'</span>')+'</div></article>'
  }).join('');
  const start=['machine_age.4110','machine_age.4210','machine_age.4310'].includes(id)?'<p>Это этап исследований. Какой бы объём ресурсов ты ни выделил, путь можно выбрать на IV этапе.</p>'+btn('machine_age.4400','Новая форма · выбор пути'):id==='machine_age.4400'?'<p>Это окончательный выбор пути. Распределение ресурсов между предыдущими исследованиями не блокирует виртуальность.</p>':id==='crisis.7280'?'<p>С происхождением «Отпрыски» изучи одну из подходящих технологий угасшей империи. Твоим сюзереном должна оставаться угасшая империя. Сообщение приходит один раз.</p>':requirements([...vals(body,'pre_triggers'),...vals(body,'trigger')].flatMap(x=>arr(x)?x:[]))+script(body.filter(x=>x[0]==='mean_time_to_happen'));
- const achievements=A.filter(a=>a.events.includes(id));
+ const achievements=A.filter(a=>a.events.includes(id)||(a.id===176&&id===virtualChoice));
  const variants=texts.map(clean).filter(t=>t&&t!=='…');
  const routes=links(siblings.filter(x=>x!==id),'В этой цепочке');
  return caption(opts.length>1?'Событие с выбором':'Событие')+'<h3>'+say(e.name)+'</h3>'+
@@ -3843,11 +4088,12 @@ function count(){
 }
 let page=0;
 function drawList(){
+ requestAnimationFrame(updateEdges);
  count();
  const visible=rows.slice(page*60,page*60+60);
  el('cxPage').textContent=(rows.length?page+1:0)+' / '+Math.ceil(rows.length/60);
  el('cxPrev').disabled=!page;el('cxNext').disabled=(page+1)*60>=rows.length;
- list.innerHTML=visible.map(a=>'<button data-record="'+esc(a.id)+'" aria-pressed="'+(String(a.id)===key)+'">'+(a.pic?'<img src="'+a.pic+'" alt="">':'')+'<span><b>'+esc(a.name)+'</b><small>'+esc(isEv()?(a.teaser?a.teaser+'…':a.opts.length>1?'Ответов · '+a.opts.length:'Событие'):(bookmarks.has(a.id)?'✓ Получено':'№ '+a.id))+'</small></span></button>').join('');
+ list.innerHTML=visible.length?visible.map(a=>'<button data-record="'+esc(a.id)+'" aria-pressed="'+(String(a.id)===key)+'">'+(a.pic?'<img src="'+a.pic+'" alt="">':'')+'<span><b>'+esc(a.name)+'</b><small>'+esc(isEv()?(a.teaser?a.teaser+'…':a.opts.length>1?'Ответов · '+a.opts.length:'Событие'):(bookmarks.has(a.id)?'✓ Получено':'№ '+a.id))+'</small></span></button>').join(''):'<p>Ничего не найдено</p>';
  pick.replaceChildren(...visible.map(a=>new Option(a.name+(isEv()?'':' · '+a.id),a.id)));pick.value=key;
 }
 function refresh(keep=false){
@@ -3867,29 +4113,92 @@ function refresh(keep=false){
  page=Math.max(0,Math.floor(rows.findIndex(a=>String(a.id)===key)/60));drawList();drawDetail();list.scrollTop=0;
 }
 function drawDetail(){
+ // HUB_RECORD_MOUNT_POINT
+
+ panel.scrollTop=0;
  el('cxBack').disabled=!trail.length;
  const a=isEv()?E[key]:A[Number(key)-1];
  panel.innerHTML=a?(isEv()?eventView(a):achievementView(a)):'<h3>Ничего не найдено</h3><p>Попробуй часть фразы без названия империи или выбери все записи.</p>';
  if(a){panel.insertAdjacentHTML('afterbegin','<div class="hubActions" id="hubRecord"></div>');window.hubMount?.('hubRecord',(isEv()?'e:':'a:')+key)}
 
 }
+const compactBook=matchMedia('(max-width:899.98px), (max-height:559.98px)');
+const returnList=el('cxReturn');
+panel.tabIndex=0;
+panel.setAttribute('role','region');
+panel.setAttribute('aria-labelledby','cxTitle');
+function alignSelection(){
+ const active=list.querySelector('[aria-pressed=true]');
+ if(!active)return;
+ list.scrollTop=active.offsetTop-list.offsetTop-list.clientHeight/3;
+}
+compactBook.addEventListener('change',()=>{
+ if(!root.classList.contains('reading'))return;
+ if(compactBook.matches){
+  window.scrollTo(0,0);
+  returnList.focus({preventScroll:true});
+ }else{
+  alignSelection();
+  if(document.activeElement===document.body||document.activeElement===returnList)panel.focus({preventScroll:true});
+ }
+});
+function updateEdges(){
+ list.parentElement.classList.toggle('moreBelow',list.scrollTop+list.clientHeight<list.scrollHeight-2);
+}
+function sizeRail(){
+ const rail=el('rail');
+ const count=el('shortNav').querySelectorAll('a,button').length+1;
+ rail.style.setProperty('--nav-step',Math.min(54,Math.floor(rail.clientHeight/count))+'px');
+}
+new ResizeObserver(sizeRail).observe(el('rail'));
+new ResizeObserver(updateEdges).observe(list);
+list.addEventListener('scroll',updateEdges,{passive:true});
+function showRecord(){
+ if(!root.classList.contains('reading')){
+  state[tab].offset=compactBook.matches?window.scrollY:null;
+  state[tab].width=innerWidth;
+ }
+ root.classList.add('reading');
+ panel.scrollTop=0;
+ if(compactBook.matches){
+  window.scrollTo(0,0);
+  returnList.focus({preventScroll:true});
+ }
+}
+returnList.onclick=()=>{
+ root.classList.remove('reading');
+ const selected=list.querySelector('[aria-pressed=true]');
+ (selected||input).focus({preventScroll:true});
+ if(state[tab].offset!=null&&state[tab].width===innerWidth)window.scrollTo(0,state[tab].offset);
+ else selected?.scrollIntoView({block:'center'});
+};
 function selectRecord(id){
- if(!id||id===key)return;
+ if(!id)return;
+ if(id===key){showRecord();return}
  trail.push([tab,key]);state[tab].sel=key=id;
  for(const b of list.children)if(b.dataset.record)b.setAttribute('aria-pressed',String(b.dataset.record===key));
  pick.value=key;drawDetail();
- if(root.getBoundingClientRect().top<0)root.scrollIntoView();
+ showRecord();
 }
 function launch(t,id){
+ root.classList.remove('reading');
  tab=t;const ev=isEv(),st=state[t];all=ev?Object.values(E).filter(x=>!x.hidden):A;
  el('cxTitle').textContent=ev?'Квесты и события':'Достижения Steam';
  kind.replaceChildren(...(ev?[['Все квесты и события','visible'],['Есть выбор','choices'],['Есть переходы','linked']]:[['Все достижения','all'],['Ещё не получены','todo'],['Получены','done'],['Связаны с событиями','linked']]).map(([a,b])=>new Option(a,b)));
  input.placeholder=ev?'Название, фраза или ответ':'Название, цель или номер';
  input.value=id?'':st.q;kind.value=id?(ev?'visible':'all'):st.filter;key=id||st.sel;refresh(true);
- const active=list.querySelector('[aria-pressed=true]');if(active)list.scrollTop=active.offsetTop-list.offsetTop-list.clientHeight/3;
+ if(!compactBook.matches)alignSelection();
+ st.offset=null;
+ if(id)showRecord();
  window.scrollTo(0,0);
 }
-function turn(n){if(!rows[(page+n)*60])return;page+=n;drawList();selectRecord(String(rows[page*60].id));list.scrollTop=0}
+function turn(n){
+ if(!rows[(page+n)*60])return;
+ page+=n;
+ state[tab].sel=key=String(rows[page*60].id);
+ drawList();drawDetail();list.scrollTop=0;
+ if(compactBook.matches)window.scrollTo(0,0);
+}
 el('cxNext').onclick=()=>turn(1);el('cxPrev').onclick=()=>turn(-1);
 let pending='';
 function jump(t,id,remember=true){
@@ -3944,6 +4253,7 @@ panel.onchange=e=>{if(e.target.id!=='cxDone')return;
  if(kind.value==='done'||kind.value==='todo')refresh();else drawList();
 };
 })();
+
 ;(()=>{
 const el=id=>document.getElementById(id),host=el('leaders'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),norm=x=>x.toLowerCase().replaceAll('ё','е');
 let data,promise,people,selected='',run=-1,fav=new Set(),duo=[],compare=false,mem,historyQ=[];
@@ -4124,26 +4434,98 @@ function put(k,id,name,text='',hint='',pic=''){
 }
 function connect(a,b){if(!map.has(a)||!map.has(b))return;
  for(const [x,y]of [[a,b],[b,a]]){if(!links.has(x))links.set(x,new Set());links.get(x).add(y)}}
-const cats=[['Все',[]],['Военное дело',[1,2,4,5,6,7]],['Развитие',[0,3]],['Исследование галактики',[12,13,14,8]],['Империя',[15,10]],['Испытания',[9,11]]];
 const tiles=Array.from(el('homeTiles').children);
 const extras=[['precursors','Предтечи','Маршруты и родные миры',0],['relics','Реликвии','Получение и эффекты',9],['fauna','Левиафаны и фауна','Тактика, оружие и награды',11],['empire','Профиль империи','Партии и условия развития',10]];
 for(const [id,n,d,i] of extras){
  const a=tiles[i].cloneNode(true);a.href='#'+id;a.title=d;a.querySelector('b').textContent=n;a.querySelector('small').textContent=d;tiles.push(a)
 }
-const homeTiles=el('homeTiles');
-homeTiles.before(Object.assign(document.createElement('div'),{id:'hubTop'}));
-el('hubTop').innerHTML='<div><button data-hopen="all">⌕　Поиск по атласу　<kbd>Ctrl K</kbd></button><button data-hopen="fav">★ Избранное</button></div><nav aria-label="Разделы атласа">'+cats.map(([n],i)=>'<button data-cat="'+i+'" aria-pressed="'+(!i)+'">'+n+'</button>').join('')+'</nav>';
-function showGroups(i){
- homeTiles.classList.toggle('hubGroups',!i);
- if(i){homeTiles.replaceChildren(...cats[i][1].map(k=>tiles[k]));return}
- homeTiles.replaceChildren(...cats.slice(1).map(([name,ids],j)=>{
- const group=document.createElement('div');group.className='hubGroup';group.innerHTML='<h3>'+detailedIcon([2,0,8,10,9][j])+name+'</h3>';
- group.append(...ids.map(k=>tiles[k]));return group
- }))
-}
-showGroups(0);
 for(const a of tiles.slice(12,15)){
  const b=document.createElement('a');b.href=a.hash;b.title=a.querySelector('b').textContent;b.innerHTML=detailedIcon([0,9,11][tiles.indexOf(a)-12])+'<b>'+b.title+'</b>';el('shortNav').querySelector('.prefsOpen').before(b)
+}
+{
+ const home=el('home'), links=el('homeTiles');
+ const top=document.createElement('div');
+ top.id='hubTop';
+ top.innerHTML=`
+  <div class="atlasField">
+   <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+   <input id="atlasQuery" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-label="Поиск по атласу" aria-autocomplete="list" aria-expanded="false" aria-controls="atlasMatches" aria-keyshortcuts="Control+k Meta+k /" placeholder="Найти корабль, оружие, технологию…">
+   <kbd aria-hidden="true">/</kbd>
+  </div>
+  <button type="button" id="atlasMore" aria-label="Все разделы и настройки" aria-haspopup="dialog" aria-controls="atlasMenu">
+   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
+  </button>
+  <div id="atlasMatches" role="listbox" aria-label="Подсказки" hidden></div>`;
+ links.before(top);
+ links.setAttribute('role','navigation');
+ links.setAttribute('aria-label','Разделы атласа');
+ links.classList.add('hubGroups');
+ const groups=[
+  ['Военное дело',2,[1,2,4,5,6,7]],
+  ['Развитие',0,[0,3]],
+  ['Исследование галактики',8,[12,13,14,8]],
+  ['Империя',10,[15,10]],
+  ['Испытания',9,[9,11]]
+ ];
+ const compact=matchMedia('(max-width:680px)');
+ const search=el('atlasQuery'), hint=search.placeholder;
+ function fitHint(){search.placeholder=compact.matches?'Поиск по атласу…':hint}
+ compact.addEventListener('change',fitHint);
+ fitHint();
+ const panels=groups.map(([name,icon,ids])=>{
+  const panel=document.createElement('section');
+  panel.className='hubGroup';
+  const heading=document.createElement('h3');
+  const label=detailedIcon(icon)+name;
+  const items=ids.map(id=>tiles[id]);
+  function expand(on){
+   heading.querySelector('button')?.setAttribute('aria-expanded',String(on));
+   for(const a of items)a.hidden=!on
+  }
+  function layout(){
+   if(!compact.matches){heading.innerHTML=label;expand(true);return}
+   const toggle=document.createElement('button');
+   toggle.type='button';
+   toggle.innerHTML=label;
+   toggle.onclick=()=>expand(toggle.getAttribute('aria-expanded')!=='true');
+   heading.replaceChildren(toggle);
+   expand(items.includes(document.activeElement))
+  }
+  panel.append(heading,...items);
+  compact.addEventListener('change',layout);
+  layout();
+  return panel
+ });
+ links.replaceChildren(...panels);
+ const sheet=document.createElement('dialog');
+ sheet.id='atlasMenu';
+ sheet.setAttribute('aria-labelledby','atlasMenuTitle');
+ sheet.innerHTML=`<header><strong id="atlasMenuTitle">Все разделы</strong><button type="button" aria-label="Закрыть меню" autofocus>×</button></header>
+  <nav aria-label="Все разделы атласа"></nav>
+  <button data-hopen="fav">Избранное</button>`;
+ const nav=sheet.querySelector('nav');
+ for(const item of tiles){
+  const a=document.createElement('a');
+  a.href=item.hash;
+  a.textContent=item.querySelector('b').textContent;
+  nav.append(a)
+ }
+ // История появляется после загрузки меню. Переносим саму кнопку с её обработчиком.
+ document.addEventListener('DOMContentLoaded',()=>{
+  const past=top.querySelector('#past');
+  if(past)nav.after(past);
+ },{once:true});
+ sheet.append(el('skyTools'),el('fanNotice'));
+ home.append(sheet);
+ el('atlasMore').onclick=()=>sheet.showModal();
+ sheet.addEventListener('click',e=>{
+  if(e.target.closest('a,button'))sheet.close();
+  else if(e.target===sheet){
+   const r=sheet.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()
+  }
+ });
+ window.addEventListener('hashchange',()=>{if(sheet.open)sheet.close()});
 }
 el('homeBar').querySelector('span').outerHTML='<div id="hubTools"><button data-hopen="all" aria-label="Поиск по атласу">⌕ <span>Поиск</span></button><button data-hopen="fav" aria-label="Избранное">★</button></div>';
 el('homeBar').querySelector('[href="#empire"]').id='hubRun';
@@ -4208,6 +4590,18 @@ function full(){
  if(dlg.open)paint()
  }).catch(e=>{console.error(e);failed=true;loading=null;if(dlg.open)paint()});return loading
 }
+function matches(value,category='',saved=null){
+ const needle=norm(value),parts=needle.split(' ').filter(Boolean),hits=[];
+ for(const x of map.values()){
+ if(category&&x.k!==category||saved&&!saved.has(x.key)||!parts.every(p=>x.q.includes(p)))continue;
+ hits.push(x)
+ }
+ if(needle){
+ const score=x=>(x.n===needle?0:x.n.startsWith(needle)?1:x.n.includes(needle)?2:parts.every(p=>x.n.includes(p))?3:4)+(x.k==='e' ? 0.2 : 0);
+ hits.sort((a,b)=>score(a)-score(b))
+ }
+ return hits
+}
 function paint(){
  const r=currentRun(),out=el('hubInfo');
  el('hubTitle').textContent=(detail?'Реликвия':fav?'Избранное':cat.value==='r'?'Реликвии':'Поиск по атласу')+' · '+r.name;
@@ -4216,21 +4610,14 @@ function paint(){
  const x=map.get(detail);out.textContent=failed?'Не удалось загрузить связи':loaded?'':'Загружаю связи…';
  list.innerHTML='<button data-hback>← К результатам</button><div class="hubRel"><img src="'+x.pic+'" alt=""><h2>'+esc(x.name)+'</h2><p>'+esc(rel[x.id][1])+'</p></div>'+([...links.get(detail)||[]].map(row).join('')||(loaded?'<p>Прямых связей с открытыми карточками не найдено.</p>':''));return
  }
- const needle=norm(q.value),parts=needle.split(' ').filter(Boolean),hits=[],saved=fav?new Set([...stars(),...window.hubLeaderStars().map(k=>'l:'+k)]):null;
- for(const x of map.values()){
- if(cat.value&&x.k!==cat.value||saved&&!saved.has(x.key)||!parts.every(p=>x.q.includes(p)))continue;
- hits.push(x)
- }
- if(needle){
- const score=x=>(x.n===needle?0:x.n.startsWith(needle)?1:x.n.includes(needle)?2:parts.every(p=>x.n.includes(p))?3:4)+(x.k==='e' ? 0.2 : 0);
- hits.sort((a,b)=>score(a)-score(b))
- }
+ const saved=fav?new Set([...stars(),...window.hubLeaderStars().map(k=>'l:'+k)]):null;
+ const hits=matches(q.value,cat.value,saved);
  out.textContent='Найдено · '+hits.length+(failed?' · Квесты и лидеры не загружены':loaded?'':' · Загружаю архив…')+(personal?' · '+el('empireSummary').textContent.replace(/^ · /,''):'');
  list.innerHTML=hits.slice(0,limit).map(x=>row(x.key)).join('')+(hits.length>limit?'<button data-hmore>Показать ещё</button>':'')||'<p>'+(fav?'Добавь карточку в избранное кнопкой ☆ или измени фильтр.':'Попробуй часть названия или выбери все разделы.')+'</p>'
 }
 function reset(){clearTimeout(timer);limit=40;detail='';paint();list.scrollTop=0}
-function open(mode){
- updateShips();fav=mode==='fav';q.value='';cat.value=mode==='r'?'r':'';reset();if(!dlg.open)dlg.showModal();q.focus();full()
+function open(mode,value=''){
+ updateShips();fav=mode==='fav';q.value=value;cat.value=mode==='r'?'r':'';reset();if(!dlg.open)dlg.showModal();q.focus();full()
 }
 function go(key){
  if(!map.has(key)&&!loaded&&/^[lea]:/.test(key)){full().then(()=>{if(map.has(key))go(key)});return}const x=map.get(key);if(!x)return;
@@ -4255,14 +4642,85 @@ function go(key){
 el('hubClose').onclick=()=>dlg.close();
 q.oninput=()=>{clearTimeout(timer);timer=setTimeout(reset,100)};cat.onchange=reset;
 q.onkeydown=e=>{if(e.key==='Enter'){clearTimeout(timer);reset();list.querySelector('[data-hgo]')?.click()}if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('[data-hgo]')?.focus()}};
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();open('all')}});
+// Оба поля используют один индекс, фильтрацию и порядок выдачи.
+const queryHome=el('atlasQuery'), matchesHome=el('atlasMatches');
+let choice=-1, suggestions=[], homeTimer;
+function hideMatches(){
+ clearTimeout(homeTimer);homeTimer=null;
+ matchesHome.hidden=true;
+ queryHome.setAttribute('aria-expanded','false');
+ queryHome.removeAttribute('aria-activedescendant');
+ choice=-1;
+}
+function chooseMatch(i){
+ choice=i;
+ const items=matchesHome.children;
+ for(let j=0;j<items.length;j++)items[j].setAttribute('aria-selected',String(j===i));
+ if(i<0){queryHome.removeAttribute('aria-activedescendant');return}
+ queryHome.setAttribute('aria-activedescendant',items[i].id);
+ items[i].scrollIntoView({block:'nearest'});
+}
+function suggest(){
+ if(document.activeElement!==queryHome)return;
+ const value=queryHome.value.trim();
+ suggestions=value?matches(value).slice(0,5).map(x=>[x.name,kinds[x.k],()=>go(x.key)]):
+  [...el('atlasMenu').querySelectorAll('nav a')].slice(0,3)
+   .map(a=>[a.textContent,'Раздел',()=>a.click()]);
+ suggestions.push([value?'Все результаты':'Поиск по всем разделам','',()=>open('all',value)]);
+ matchesHome.replaceChildren(...suggestions.map(([text,kind],i)=>{
+  const item=document.createElement('div');
+  item.setAttribute('role','option');
+  item.id='atlasMatch'+i;
+  item.innerHTML='<span>'+esc(text)+'</span><small>'+esc(kind)+'</small>';
+  return item
+ }));
+ matchesHome.hidden=false;
+ queryHome.setAttribute('aria-expanded','true');
+ chooseMatch(-1);
+}
+function acceptMatch(i){
+ const action=suggestions[i]?.[2];
+ if(!action)return;
+ hideMatches();
+ queryHome.blur();
+ action()
+}
+queryHome.addEventListener('focus',()=>{updateShips();suggest()});
+queryHome.addEventListener('click',()=>{if(matchesHome.hidden)suggest()});
+queryHome.addEventListener('input',()=>{
+ clearTimeout(homeTimer);
+ homeTimer=setTimeout(()=>{homeTimer=null;suggest()},80);
+ if(!loaded&&!loading)full().then(()=>{
+  if(!matchesHome.hidden&&choice<0&&!homeTimer)suggest()
+ });
+});
+matchesHome.addEventListener('pointerdown',e=>e.preventDefault());
+matchesHome.addEventListener('click',e=>{
+ const item=e.target.closest('[role=option]');
+ if(item)acceptMatch([...matchesHome.children].indexOf(item));
+});
+queryHome.addEventListener('blur',hideMatches);
+queryHome.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'){e.preventDefault();hideMatches();return}
+ if(!['ArrowDown','ArrowUp','Enter'].includes(e.key))return;
+ e.preventDefault();
+ if(matchesHome.hidden||homeTimer){clearTimeout(homeTimer);homeTimer=null;suggest()}
+ const n=suggestions.length;
+ if(e.key==='Enter')acceptMatch(choice<0?0:choice);
+ else chooseMatch(e.key==='ArrowDown'?(choice+1)%n:choice<1?n-1:choice-1);
+});
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.isComposing||e.altKey||document.querySelector('dialog[open]'))return;
+ const shortcut=(e.ctrlKey||e.metaKey)&&e.code==='KeyK';
+ const slash=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.target.closest('input,textarea,select,[contenteditable]');
+ if(!shortcut&&!slash)return;
+ if(queryHome.offsetWidth){e.preventDefault();queryHome.focus();queryHome.select()}
+ else if(shortcut){e.preventDefault();open('all')}
+});
 document.addEventListener('click',e=>{
  const btn=e.target.closest('button');if(!btn)return;
- const {hopen,hstar,hgo,hback,hmore,cat:group}=btn.dataset;
- if(group!==undefined){
- const n=+group;el('hubTop').querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
- showGroups(n);
- }
+ const {hopen,hstar,hgo,hback,hmore}=btn.dataset;
  if(hopen==='wild')location.hash='fauna';else if(hopen==='r'||hopen==='z')location.hash=hopen==='r'?'relics':'precursors';else if(hopen)open(hopen);
  if(hmore!==undefined){const y=list.scrollTop;limit+=40;paint();list.scrollTop=y}
  if(hback!==undefined)reset();
@@ -4729,6 +5187,21 @@ function incoming(){
 addEventListener('DOMContentLoaded',incoming,{once:true});
 dlg.addEventListener('click',e=>{const b=e.target.closest('[data-pjump]');if(b)jump(b.dataset.pjump)});
 })();
+{
+ const narrowFleet=matchMedia('(max-width:1080px)');
+ for(const button of document.querySelectorAll('.fleetSheet .preview')){
+  const cell=button.closest('td');
+  const hull=cell.querySelector('strong').textContent;
+  const role=cell.querySelector('.role').textContent;
+  button.setAttribute('aria-label',button.textContent.trim()+' — '+hull+' «'+role+'»');
+  button.addEventListener('click',event=>{
+   if(event.detail===0)document.getElementById('design')?.focus({preventScroll:true});
+  });
+ }
+ const setNotes=()=>document.querySelectorAll('.fleetSheet .note details').forEach(d=>d.open=!narrowFleet.matches);
+ narrowFleet.addEventListener('change',setNotes);
+ setNotes();
+}
 function pageMode(){
 const codexKey=location.hash.slice(1);document.body.classList.toggle('ancOpen',['precursors','relics','fauna'].includes(codexKey));if(codexKey==='fauna')window.faunaOpen();if(['precursors','relics'].includes(codexKey))window.ancOpen(codexKey);document.body.classList.toggle('crOpen',codexKey==='crises');if(codexKey==='crises')window.openCrises();document.body.classList.toggle('ldOpen',codexKey==='leaders');if(codexKey==='leaders')window.ldOpen();document.body.classList.toggle('cxOpen',['events','achievements'].includes(codexKey));window.cxOpen(codexKey);
 
