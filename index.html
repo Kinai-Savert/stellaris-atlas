@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Stellaris Atlas · 4.6.2</title>
-<meta name="atlas-build" content="08dd02aad9fcef"><script>(()=>{
+<meta name="atlas-build" content="6ae24c657400a6"><script>(()=>{
 const files={"evtZip": "atlas-56fd8d5adc570935.bin", "achZip": "atlas-ee25a253e689d709.bin", "ldZip": "atlas-66e82bd938c5bb0d.bin", "meshData": "atlas-2526c63181deec47.bin", "audio4": "atlas-53caf6c68ee074a9.mp3", "audio5": "atlas-3e08f34cc12c48d0.mp3", "sky": "atlas-6019b5087fe16749.png", "components": "atlas-dfdf03a5cecd549a.bin", "ships": "atlas-ca0e7425293bdb77.bin", "research": "atlas-63f2565a06637a49.bin", "bio": "atlas-8a2938cb5d7223fb.bin", "traditions": "atlas-8c5710fa295575df.bin", "perks": "atlas-63f2ed14beb50cfc.bin", "crises": "atlas-8d129e992d39bc44.bin", "relics": "atlas-a73542e6689823ae.bin", "precursors": "atlas-56075d51318a0053.bin", "fauna": "atlas-5b3171c5167a6b3d.bin"},tasks=new Map();
 function report(label,retry){
  let note=document.getElementById('atlasNetwork');
@@ -1012,7 +1012,7 @@ body.crOpen #crises{display:block!important;max-width:1400px;margin:0 auto;paddi
 @media(max-width:680px){#home #homeTiles a{min-height:70px}#home #hubTop>div{display:grid;grid-template-columns:1fr 1fr}#home #hubTop [data-hopen=all]{grid-column:span 2}#hubTools{flex-shrink:0}#home #hubTop nav button{padding:5px}#hubDialog header{font-size:18px}#home #homeTiles .tileCopy b{font-size:16px}#home #homeTiles .tileCopy small{font-size:12px}}
 @media(max-width:680px){.hubRow b{white-space:normal;overflow-wrap:anywhere}#hubDialog .hubRow span{min-width:0}.hubRow em{max-width:100%}}
 /* Главная использует исходные логотип, фон и палитру polish.css. */
-body.atHome:not(:has(#empire:target)) :is(#rail,#campaignBar,#partyPanel,#sky){display:none}
+body.atHome:not(:has(#empire:target)) :is(#rail,#campaignBar,#partyPanel){display:none}
 body.atHome:not(:has(#empire:target)){padding:0;overflow:auto}
 body.atHome:not(:has(#empire:target)) main{width:100%;margin:0;max-width:none}
 #home:has(#empire:target) :is(h1,#hubTop,#homeTiles){display:none}
@@ -1060,28 +1060,84 @@ body.atHome:not(:has(#empire:target)) main{width:100%;margin:0;max-width:none}
 #atlasMatches [role=option]:is(:hover,[aria-selected=true]){color:var(--aqua);box-shadow:inset 3px 0 var(--aqua);background:#103038}
 #home #hubTop #atlasMore{position:static;align-self:center;border:1px solid #335569;background:#061c29e8}
 #home #hubTop #atlasMore:is(:hover,:focus-visible){color:var(--aqua);border-color:var(--aqua)}
-#home #homeTiles.hubGroups .hubGroup{margin:0;border:0;border-top:2px solid var(--tone);border-radius:8px;box-shadow:none}
-#home #homeTiles.hubGroups .hubGroup h3{margin:0;color:var(--tone);text-shadow:none}
-#home #homeTiles.hubGroups .hubGroup h3 svg{width:26px;height:26px}
-#home #homeTiles.hubGroups .hubGroup .tileCopy small,
-#home #homeTiles.hubGroups .hubGroup a i,
-#home #homeTiles.hubGroups .hubGroup a[hidden]{display:none}
-#home #homeTiles.hubGroups .hubGroup a{
- border:0;padding:6px;min-height:44px;text-decoration:none;
+/* Одна строка групп и общая область под ней. Цвет и рисунок берём из оформления группы. */
+body.atHome #home #homeTiles.hubGroups{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto;
+ align-content:start;height:auto;
+ gap:clamp(10px,1vw,18px);max-width:1280px;
 }
-#home #homeTiles.hubGroups .hubGroup a:is(:hover,:focus-visible){
- box-shadow:inset 3px 0 var(--tone);background-color:#081c2be0;
+body.atHome #home #homeTiles.hubGroups .hubGroup{
+ grid-area:auto;align-self:start;display:block;padding:0;min-width:0;margin:0;
+ border:0;border-top:2px solid var(--tone);border-radius:8px;box-shadow:none;
 }
-#home #homeTiles.hubGroups .hubGroup a:is(:hover,:focus-visible) b{color:var(--tone)}
-#home #homeTiles.hubGroups .hubGroup a:focus-visible,
-#home #homeTiles .hubGroup h3 button:focus-visible,#atlasMenu :focus-visible{outline:2px solid var(--aqua);outline-offset:-2px}
+#home #homeTiles.hubGroups .hubGroup h3{
+ display:block;color:var(--tone);margin:0;text-shadow:0 0 12px color-mix(in srgb,var(--tone) 30%,transparent);
+ font-size:clamp(15px,1.34vw,21px);line-height:1.18;
+}
+#home #homeTiles .hubGroup h3 button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+ width:100%;height:clamp(146px,19vh,184px);min-width:0;min-height:0;
+ padding:15px 8px 13px;margin:0;box-sizing:border-box;cursor:pointer;white-space:normal;
+ color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:center;text-shadow:inherit;
+ background:none;box-shadow:none;border:0;border-radius:6px;
+}
+#home #homeTiles.hubGroups .hubGroup h3 svg{display:block;width:46px;height:40px;position:static;color:var(--tone)}
+#home #homeTiles .hubGroup h3 button::after{
+ content:"";width:8px;height:8px;flex:none;border-right:1.5px solid currentColor;
+ border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:2px 0 5px;
+}
+#home #homeTiles .hubGroup h3 button span{display:grid;align-content:center;min-height:2.36em;color:inherit;font:inherit}
+#home #homeTiles .hubGroup button[aria-expanded=true]::after{transform:rotate(225deg);margin:7px 0 0}
+#home #homeTiles .hubGroup h3 button:is(:hover,:focus-visible,[aria-expanded=true]){
+ color:inherit;transform:none;
+ background:linear-gradient(0deg,color-mix(in srgb,var(--tone) 15%,transparent),transparent);
+ box-shadow:inset 0 -2px var(--tone);
+}
+#home #homeTiles .hubGroup h3 button:focus-visible,
+#home #homeTiles .atlasBranch a:focus-visible,#atlasMenu :focus-visible{outline:2px solid var(--aqua);outline-offset:-3px}
+#home #homeTiles .atlasBranch[hidden]{display:none}
+body.atHome #home #homeTiles .atlasBranch:not([hidden]){
+ display:grid;grid-column:1/-1;align-self:start;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:0 18px;min-width:0;padding:4px 12px;
+ border-top:1px solid color-mix(in srgb,var(--tone) 62%,transparent);
+ border-radius:6px;background:#041621e8;
+}
+@media(min-width:681px){
+ body.atHome #home #homeTiles .atlasBranch:not(:has(a:nth-child(5))):not([hidden]){
+  grid-template-columns:repeat(2,minmax(0,1fr))
+ }
+}
+#home #homeTiles.hubGroups .atlasBranch a{
+ all:unset;display:flex;cursor:pointer;align-items:center;box-sizing:border-box;
+ min-width:0;gap:10px;margin:0;min-height:54px;padding:8px 12px;
+ font:600 clamp(15px,1.12vw,18px)/1.3 Play,"Segoe UI",sans-serif;
+ color:#e4f2fb;text-align:left;overflow-wrap:anywhere;border-radius:4px;
+}
+#home #homeTiles.hubGroups .atlasBranch a>svg,
+#home #homeTiles.hubGroups .atlasBranch a>span:not(:has(b)),
+#home #homeTiles.hubGroups .atlasBranch a small,
+#home #homeTiles.hubGroups .atlasBranch a::before{display:none}
+#home #homeTiles.hubGroups .atlasBranch a::after{content:none}
+#home #homeTiles.hubGroups .atlasBranch a span:has(b){
+ position:static;display:block;min-width:0;flex:1;padding:0;text-align:left;font:inherit;color:inherit;
+}
+#home #homeTiles.hubGroups .atlasBranch a b{
+ font:inherit;display:block;letter-spacing:normal;color:inherit;text-shadow:none;
+ text-transform:none;text-align:left;white-space:normal;
+}
+#home #homeTiles.hubGroups .atlasBranch a i{
+ position:static;display:block;font:22px/1 Arial;color:var(--tone)
+}
+#home #homeTiles.hubGroups .atlasBranch a:is(:hover,:focus-visible){
+ box-shadow:inset 3px 0 var(--tone);background:color-mix(in srgb,var(--tone) 8%,transparent);color:var(--tone)
+}
 @media(min-width:971px){
  #home h1{width:min(55vw,95vh,950px);margin-bottom:clamp(16px,3.8vh,46px)}
- #home #homeTiles.hubGroups{max-width:1280px}
- #home #homeTiles.hubGroups .hubGroup a{min-height:clamp(44px,6.6vh,68px)}
- #home #homeTiles.hubGroups .hubGroup:first-child a{min-height:calc((100% - 28px)/6)}
- #home #homeTiles.hubGroups .hubGroup:nth-child(3) a{min-height:calc((100% - 28px)/4)}
- #home #homeTiles.hubGroups .hubGroup:last-child a{border:0;padding-left:8px}
+}
+@media(min-width:681px){
+ /* Резерв под два ряда ссылок оставляет заголовок и кнопки на месте. */
+ #home #homeTiles.hubGroups{width:min(88vw,147vh,1280px);min-height:clamp(316px,44.3vh,400px)}
+ body.atHome #home #homeTiles.hubGroups .hubGroup{grid-row:1;grid-column:auto}
 }
 #atlasMenu{
  position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(540px,94vw);max-height:86dvh;overflow:auto;
@@ -1103,9 +1159,11 @@ body.atHome:not(:has(#empire:target)) main{width:100%;margin:0;max-width:none}
 #atlasMenu>#past,#atlasMenu>[data-hopen]{display:inline-flex;min-width:0;float:none;width:auto;margin:8px 15px 0 0}
 #atlasMenu #skyTools{display:flex;justify-content:space-between;margin-top:12px}
 
-@media(max-width:970px){
- #home #hubTop{width:94vw}
- #home #homeTiles.hubGroups .hubGroup:last-child a{border:0;padding-left:6px}
+@media(min-width:681px) and (max-width:970px){
+ #home #hubTop,#home #homeTiles.hubGroups{width:94vw}
+ #home #homeTiles.hubGroups .hubGroup h3{font-size:clamp(13px,1.9vw,16px)}
+ #home #homeTiles .hubGroup h3 button{padding-inline:3px}
+ #home #homeTiles.hubGroups .atlasBranch{gap:0 6px}
 }
 @media(max-width:680px){
  body.atHome:not(:has(#empire:target)) #home{
@@ -1117,15 +1175,17 @@ body.atHome:not(:has(#empire:target)) main{width:100%;margin:0;max-width:none}
  #home #hubTop input#atlasQuery{font-size:15px}
  #home #hubTop kbd{display:none}
  #home #atlasMatches:not([hidden]){right:0}
- #home #homeTiles.hubGroups .hubGroup{display:block;padding:0 12px}
+ body.atHome #home #homeTiles.hubGroups{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0}
+ body.atHome #home #homeTiles.hubGroups .hubGroup{grid-area:auto;padding:0 12px}
  #home #homeTiles .hubGroup h3 button{
-  display:flex;align-items:center;text-align:left;width:100%;gap:10px;padding:0;margin:0;
-  min-height:60px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;
-  background:none;box-shadow:none;border:0;
+  flex-direction:row;text-align:left;gap:10px;justify-content:start;padding:0;height:60px;min-height:60px;
  }
- #home #homeTiles .hubGroup h3 button::after{content:"";width:7px;height:7px;margin:0 4px 4px auto;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
- #home #homeTiles .hubGroup h3 button[aria-expanded=true]::after{transform:rotate(225deg);margin:4px 4px 0 auto}
- #home #homeTiles.hubGroups .hubGroup a{min-height:46px;padding:7px 4px}
+ #home #homeTiles .hubGroup h3 button span{min-height:0}
+ #home #homeTiles.hubGroups .hubGroup h3 svg{width:26px;height:26px}
+ #home #homeTiles .hubGroup h3 button::after{margin:0 4px 4px auto}
+ #home #homeTiles .hubGroup h3 button[aria-expanded=true]::after{margin:4px 4px 0 auto}
+ body.atHome #home #homeTiles .atlasBranch:not([hidden]){display:block;border:0;background:none;padding:0 0 6px}
+ #home #homeTiles.hubGroups .atlasBranch a{min-height:46px;padding:8px 6px}
  #atlasMenu{margin:auto 0 0;width:100%;max-width:100%;border-radius:14px 14px 0 0}
  #atlasMenu nav{grid-template-columns:1fr}
 }
@@ -1472,6 +1532,211 @@ body.cxOpen #cxDetail :is(.qFlow,.hubLinks div){max-height:none;overflow:visible
 @media(min-width:981px) and (max-height:559.98px){
  body.cxOpen{padding-left:0}
  body.cxOpen #menuToggle{display:block}
+}
+/* Этап 2. Главная и диаграммы сохраняют собственную типографику и управление. */
+@media screen{
+ body:not(.atHome) main{
+  --atlas-gap:clamp(12px,1.3vw,22px);
+  --atlas-title:clamp(21px,1.7vw,28px);
+  --atlas-label:14px;
+  --atlas-copy:16px;
+  --atlas-control:38px;
+ }
+ body:not(.atHome) main :is(button,input,select,textarea,summary):focus-visible{
+  outline:2px solid #ffcc85;outline-offset:-3px;
+ }
+ body:not(.atHome) main :is(.toolhead,.chooser,.inputs,.mapbar,.anSearch,.ldHead,.anNav,.simButtons,.trModes,.crShell){
+  min-width:0;
+ }
+ body:not(.atHome) main :is(.toolhead,.chooser,.inputs,.mapbar,.anSearch,.ldHead,.simButtons,.trModes){
+  gap:10px;
+ }
+ body:not(.atHome) main :is(.toolhead,.chooser,.anNav,.ldHead,#crises header,#ancients .anNav) h2{
+  margin:0;font:700 var(--atlas-title)/1.2 Play,"Segoe UI",sans-serif;
+  letter-spacing:.01em;text-transform:none;
+ }
+ body:not(.atHome) main :is(.toolhead,.chooser,.inputs,.mapbar,.anSearch,.ldHead,.simButtons,.scenarios,.trModes,#trScope,.anNav,.hubActions,.ldPair,.ldBar,.crShell nav,#homeBar) :is(button,select,input:not([type=checkbox],[type=radio],[type=range],[type=file])){
+  min-height:var(--atlas-control);height:auto;padding:7px 12px;
+  font:600 var(--atlas-label)/1.3 Play,"Segoe UI",sans-serif;
+  text-transform:none;letter-spacing:normal;border-radius:6px;max-width:100%;
+ }
+ body:not(.atHome) main :is(.toolhead,.chooser,.mapbar,.inputs,.anSearch,.ldHead,.simButtons,.trModes,.ldPair) button:not(:disabled):hover{
+  border-color:#69d8e1;color:#b9fffa;background-color:#0f3a47;
+ }
+ body:not(.atHome) main :is(.toolhead,.chooser,.mapbar,.inputs,.anSearch,.ldHead,.simButtons,.trModes) button:disabled{
+  cursor:not-allowed;color:#90abba;border-color:#263e4d;background-color:#0b1c28;opacity:1;
+ }
+ body:not(.atHome) main :is(.anDetail,#ldDetail,#trBook,#cxDetail,#crises article){
+  font-family:"Segoe UI",Arial,sans-serif;font-size:var(--atlas-copy);line-height:1.55;
+  text-align:left;overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums;
+ }
+ body:not(.atHome) main :is(.anDetail,#ldDetail,#trBook,#cxDetail,#crises article) :is(h3,h4){
+  margin-block:1.1em .45em;line-height:1.22;font-family:Play,"Segoe UI",sans-serif;
+  text-transform:none;letter-spacing:normal;
+ }
+ body:not(.atHome) main :is(.anDetail,#ldDetail,#trBook,#cxDetail,#crises article) p{
+  margin:0 0 .82em;line-height:1.55;
+ }
+ body:not(.atHome) main :is(.anHead,.ldHero,.crHero,.trBanner,.cxHero) h3{
+  font-size:clamp(21px,1.9vw,30px);margin:4px 0 8px;
+ }
+ body:not(.atHome) main :is(.anDetail,.ldHero,.crHero,.trBanner,.cxHero){
+  padding:clamp(14px,1.45vw,24px);border-radius:8px;
+ }
+ body:not(.atHome) main :is(.ldSteps,.anDetail ol,.crBody ol){margin-block:8px 18px}
+ body:not(.atHome) main :is(.anEffects,.ldFacts,.ldGrid,.crBody,.crKit,.ldRoute){gap:12px}
+ body:not(.atHome) main :is(.ldFacts,.wildStats,.readout,.statrow,.anCount,.crStats,#balance,.total){
+  font-variant-numeric:tabular-nums;
+ }
+ #ancients .anNav{margin-bottom:var(--atlas-gap)}
+ #ancients .anDetail .anHead{margin-bottom:12px}
+ #ancients .anDetail .anHead h2{margin:4px 0 0;font-size:clamp(20px,1.9vw,29px);line-height:1.2}
+ #ancients .anDetail .anHead img{width:clamp(56px,6vw,88px);height:auto;aspect-ratio:1;object-fit:contain}
+ #ancients .anDetail .anSeries:empty{display:none}
+ #ancients .anDetail .anCost .anDelay{display:inline-block;font-size:14px;color:#c0d8e6;line-height:1.55}
+ #ancients .anDetail .anEffects{padding-block:14px;gap:16px}
+ #ancients .anEffects>div>h3:first-child{margin-top:0}
+ #ancients .anEffects>div p:last-child{margin:0}
+ #ancients .anDetail .anCost{
+  display:block;margin-block:12px;padding:10px 0;line-height:1.75;
+  color:#bcd3de;border-bottom:1px solid #254556;font-size:15px;
+ }
+ #ancients .anResource{
+  display:inline-flex;align-items:center;gap:6px;vertical-align:middle;white-space:nowrap;
+  font-size:15px;color:#dfeff6;padding-inline:3px;
+ }
+ #ancients .anResource strong{font:700 17px/1.45 Play,"Segoe UI",sans-serif;color:#f8fbff;font-variant-numeric:tabular-nums}
+ #ancients .anResource svg{width:20px;height:20px;position:static;flex:none}
+ #builder #balance{
+  display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:15px;line-height:1.45;
+ }
+ #builder #balance::before,#builder .readout.power small::before{
+  content:"";display:inline-block;width:16px;height:18px;flex:none;background:#ffdb78;
+  clip-path:polygon(55% 0,95% 0,62% 40%,96% 40%,24% 100%,39% 57%,4% 57%);
+ }
+ #builder .readout small{font-size:13px;line-height:1.38;color:#b6cddb}
+ #builder .readout.power small::before{width:12px;height:14px;vertical-align:-2px;margin-right:4px}
+ #builder .readout b{font-variant-numeric:tabular-nums}
+ #builder .readout{min-width:0}
+ #builder .workshop :is(.weaponStats,.moduleStats){gap:10px}
+ #builder .workshop .readout small{display:block;margin-bottom:3px}
+ #research .statrow{font-size:14px;line-height:1.55;color:#b0d1e4}
+ #leaders #ldDetail :is(.ldHero,.ldTip,.ldWarn) :is(p,small){line-height:1.5}
+ #leaders .ldMain aside :is(select,input){font-size:14px;min-height:38px}
+ body:not(.atHome) main :is(#leaders,#crises,#ancients) button.returnIndex{display:none;scroll-margin-block:72px}
+ body:not(.atHome) main :is(.ldMain,.anLayout,.trLayout,.crShell)>*{min-width:0}
+ :is(#leaders,#ancients,#traditions,#crises) :is(#ldList,#ldDetail,.anGrid,.faList,.anDetail,#trNav,#trBook,.crShell aside,.crShell article,.ldMain aside){
+  scrollbar-color:#548799 #0c1824;
+ }
+ @supports selector(::-webkit-scrollbar){
+  :is(#leaders,#ancients,#traditions,#crises) :is(#ldList,#ldDetail,.anGrid,.faList,.anDetail,#trNav,#trBook,.crShell aside,.crShell article,.ldMain aside){scrollbar-color:auto;scrollbar-width:auto}
+  :is(#leaders,#ancients,#traditions,#crises) :is(#ldList,#ldDetail,.anGrid,.faList,.anDetail,#trNav,#trBook,.crShell aside,.crShell article,.ldMain aside)::-webkit-scrollbar{width:8px}
+  :is(#leaders,#ancients,#traditions,#crises) :is(#ldList,#ldDetail,.anGrid,.faList,.anDetail,#trNav,#trBook,.crShell aside,.crShell article,.ldMain aside)::-webkit-scrollbar-track{background:#0c1824}
+  :is(#leaders,#ancients,#traditions,#crises) :is(#ldList,#ldDetail,.anGrid,.faList,.anDetail,#trNav,#trBook,.crShell aside,.crShell article,.ldMain aside)::-webkit-scrollbar-thumb{background:#548799;border-radius:4px}
+ }
+ body:not(.atHome) main :is(#trScope,#apScope,.cxPages) button,
+ body:not(.atHome) main :is(#cxSearch,#cxKind,.crShell aside summary){
+  min-height:var(--atlas-control);font-size:var(--atlas-label);line-height:1.35;border-radius:6px
+ }
+ #research .mapbar :is(button,select){min-height:38px;min-width:36px}
+ #research #viewport:focus-visible{outline:2px solid #ffcc85;outline-offset:-3px}
+ /* На весь экран карта идёт первой. Фильтры и план остаются доступны за картой. */
+ body.enlarged main #research{display:flex;flex-direction:column;min-height:0;gap:12px}
+ body.enlarged main #research>*{flex:none}
+ body.enlarged main #research #atlas{order:-1;margin-top:0}
+ @media(min-width:900px) and (min-height:560px){
+  body.enlarged main #research #atlas{
+   height:calc(100dvh - 28px);box-sizing:border-box;display:flex;flex-direction:column;
+  }
+  body.enlarged main #research #atlas .mapbody{flex:1;min-height:0;height:auto}
+  body.enlarged main #research #atlas .mapbody :is(#viewport,#dossier,#startTree){min-height:0;max-height:none;height:100%}
+ }
+
+ #research #dossier .statrow{font-variant-numeric:tabular-nums;line-height:1.5}
+ /* Панорамирование холста остаётся внутри карты. Подробности на телефоне идут в потоке. */
+ @media(max-width:899.98px),(max-height:559.98px){
+  #research #atlas .mapbody #viewport{height:clamp(270px,52dvh,520px);min-height:0;max-height:none;overscroll-behavior-y:auto}
+  #research #atlas .mapbody #dossier{position:static;overflow:visible;max-height:none;height:auto}
+  #research #atlas .mapbody{height:auto;max-height:none;overflow:visible}
+  body.enlarged #research #atlas .mapbody #viewport{height:clamp(210px,calc(100dvh - 222px),72dvh)}
+  #research #atlas [hidden]{display:none}
+  #builder .readout small{font-size:12px}
+  #builder .readout b{font-size:16px}
+  #builder .weaponStats .readout{min-width:0}
+ }
+ @media(min-width:900px) and (min-height:560px){
+  body:is(.ancOpen,.ldOpen,.trOpen,.crOpen){overflow:hidden}
+  body:is(.ancOpen,.ldOpen,.trOpen,.crOpen) main{height:100dvh;display:flex;flex-direction:column;box-sizing:border-box}
+  /* Режимы книги задают display:block!important. Меняем только открытую секцию. */
+  body.ldOpen main #leaders,body.ancOpen main #ancients,body.trOpen main #traditions,body.crOpen main #crises{
+   flex:1;min-height:0;display:flex!important;flex-direction:column;box-sizing:border-box;margin:0 0 10px;
+   padding:clamp(12px,1.35vw,22px);
+  }
+  main #ancients .anLayout,main #leaders .ldMain,main #traditions .trLayout,main #crises .crShell{
+   flex:1;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr);
+   min-width:0;gap:var(--atlas-gap);
+  }
+  main #leaders .ldMain{padding-top:12px}
+  main #traditions .trLayout{margin-top:12px}
+  main #ancients .anList,main #leaders .ldMain aside,main #traditions .trLayout>aside{
+   position:static;display:flex;flex-direction:column;min-height:0;max-height:none;align-items:stretch;align-self:stretch;
+  }
+  main #ancients .anList>:is(.anGrid,.faList),main #ldList,main #traditions #trNav{
+   min-height:0;max-height:none;flex:1;align-content:start;
+  }
+  main #ancients :is(.anGrid,.faList,.anDetail),main #leaders :is(#ldDetail,#ldList),
+  main #traditions :is(#trNav,#trBook),main #crises .crShell>:is(aside,article){
+   overflow:auto;scrollbar-gutter:stable;max-height:none;min-height:0;
+   scroll-padding-block:10px;overscroll-behavior-y:contain;
+  }
+  main :is(.anDetail,#ldDetail,#trBook,.crShell article){padding-right:clamp(14px,1.4vw,24px)}
+  main :is(#ldList,.faList,.anGrid,#trNav,.crShell aside){padding-right:8px}
+  main :is(.anDetail,#ldDetail,#trBook,.crShell article) .hubLinks div{max-height:none;overflow:visible}
+  main :is(.anDetail,#ldDetail,#trBook,.crShell article):focus-visible{outline:2px solid #ffcd8b;outline-offset:-3px}
+  #leaders .ldMain aside:has(details[open]){overflow:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+  #leaders .ldMain aside:has(details[open]) #ldList{overflow:visible;flex:none;min-height:auto}
+ }
+ @media(max-width:899.98px),(max-height:559.98px){
+  main #ancients .anLayout,main #leaders .ldMain,main #crises .crShell{display:block}
+  main #ancients :is(.anList,.anGrid,.faList,.anDetail),main #leaders :is(.ldMain aside,#ldList,#ldDetail),
+  main #crises .crShell>:is(aside,article),main #traditions .trLayout>aside,
+  main :is(.hubLinks[open] div,.moduleMore[open],.moduleMore[open]>div){
+   max-height:none;position:static;overflow:visible;overscroll-behavior-y:auto;scrollbar-gutter:auto
+  }
+  main #ancients .anGrid{grid-template-columns:repeat(auto-fill,minmax(min(126px,100%),1fr))}
+  main #ancients .anGrid button{min-width:0;min-height:88px;padding:8px 4px;overflow-wrap:anywhere}
+  main #ancients .anGrid button img{width:42px;height:42px}
+  main #ancients :is(.faList,.anGrid),main #leaders #ldList{padding-right:0;margin-bottom:14px}
+  body:not(.atHome) main :is(#leaders,#crises,#ancients) button.returnIndex{
+   display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:auto;
+   font:600 15px/1.3 Play,"Segoe UI",sans-serif;color:#92f6ec;padding:9px 14px;
+   border-radius:6px;margin:0 0 12px;border:1px solid #34596a;background:#0b2333;
+  }
+  body:not(.atHome) main :is(.anDetail,#ldDetail,.crShell article){scroll-margin-top:68px}
+  body:not(.atHome) main :is(.ldHero,.anHead,.faBanner,.crHero) h3{font-size:21px}
+  body:not(.atHome) main :is(.anEffects,.ldGrid,.ldFacts,.crBody){gap:10px}
+  body:not(.atHome) main :is(.anSearch,.toolhead,.ldMain,#trSidebar,.inputs) :is(input,select){font-size:16px}
+  #ancients .anDetail .anCost{font-size:14px}
+  #ancients .anResource{font-size:14px;gap:4px;white-space:normal;flex-wrap:wrap}
+  #builder .topline{flex-wrap:wrap;row-gap:6px}
+ }
+ @media(max-width:680px){
+  body:not(.atHome) main{--atlas-control:44px;--atlas-copy:15px;--atlas-label:14px}
+  body:not(.atHome) main #homeBar button{min-width:40px;padding:6px 9px}
+  #ancients .anNav a{padding:10px 7px;font-size:17px}
+  #ancients .anDetail .anHead{gap:10px}
+  #ancients .anDetail .anHead h2{font-size:20px}
+  #ancients .anDetail .anHead small{font-size:12px;line-height:1.45;letter-spacing:.06em}
+  #ancients .anDetail .anHead img{width:52px}
+  #ancients .anDetail .anCost .anDelay{font-size:13px}
+  #ancients .anDetail .anEffects{display:block}
+  #ancients .anEffects>div+div{margin-top:16px}
+  #builder #balance{font-size:14px}
+ }
+ @media(min-width:2000px){
+  body:not(.atHome) main{--atlas-label:16px;--atlas-copy:17px;--atlas-control:42px}
+  #ancients .anResource,#ancients .anDetail .anCost{font-size:17px}
+ }
 }
 </style>
 <audio id="ambience" preload="none" loop src="atlas-53caf6c68ee074a9.mp3"></audio><audio id="tap" preload="none" src="atlas-3e08f34cc12c48d0.mp3"></audio><canvas id="sky" aria-hidden="true"></canvas>
@@ -4339,8 +4604,25 @@ function paint(){
  el('ldCount').textContent=rows.length+' из '+people.length;
  const scroll=el('ldList').scrollTop;el('ldList').innerHTML=rows.map(x=>'<button data-id="'+x.id+'" aria-pressed="'+(x.id===selected)+'">'+pic(x)+'<span><b>'+esc(x.n)+'</b><small>'+esc(x.cls)+' · '+esc(x.verdict||x.g)+'</small></span><i>'+(fav.has(x.id)?'★':'')+(duo.includes(x.id)?' ✓':'')+'</i></button>').join('')||'<p>Нет совпадений</p>';
  el('ldList').scrollTop=scroll;el('ldDetail').innerHTML=compare?side():selected?detail(person(selected)):'<h3>Нет подходящих лидеров</h3><p>Проверь фильтры. У гештальтов закрыты пути к четырём легендам Galactic Paragons. Другие легендарные лидеры доступны через фильтр «Статус».</p>';
+ const card=el('ldDetail');
+ card.setAttribute('tabindex','0');
+ card.setAttribute('aria-label','Карточка лидера');
+ if(!selected&&!compare)return;
+ const back=document.createElement('button');
+ back.type='button';back.className='returnIndex';back.textContent='← К списку';
+ back.onclick=()=>{
+  const item=el('ldList').querySelector('[aria-pressed=true]')||el('ldFind');
+  item.focus({preventScroll:true});item.scrollIntoView({block:'center'})
+ };
+ card.prepend(back)
 }
-function toCard(){el('ldDetail').scrollIntoView({block:'start'})}
+function toCard(){
+ const card=el('ldDetail'),back=card.querySelector('.returnIndex');
+ card.scrollTop=0;
+ if(back?.offsetHeight){
+  back.focus({preventScroll:true});card.scrollIntoView({block:'start'})
+ }
+}
 host.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.look){const x=person(b.dataset.look),list=[x.p,...x.variants];looks.set(x.id,list[(list.indexOf(looks.get(x.id)||x.p)+1)%list.length]);paint();return}
@@ -4397,7 +4679,7 @@ function draw(){
  host.innerHTML=`<header><div><small>ГАЛАКТИЧЕСКИЙ АТЛАС　/　4.6.2</small><h2>Кризисы</h2></div><nav aria-label="Виды кризисов">${groups.map((n,i)=>'<button data-group="'+i+'" aria-pressed="'+(g===i)+'">'+n+'</button>').join('')}</nav></header>
  <div class="crShell"><aside><div class="crList">${rows.map(([n,d,img],i)=>groupsOf(i)!==g?'':`<button data-pick="${i}" aria-pressed="${i===pick}"><img src="${images[img]}" alt=""><span>${n}<small>${d}</small></span></button>`).join('')}</div>
  ${g===0?`<details class="crClock" open><summary>Когда ждать вторжения?</summary><label>Год поздней игры <input type="number" min="2200" max="9999" value="${year}"></label><div class="crYears"></div><details><summary>От чего зависят сроки</summary>В первый год проверка возможна после особого исхода в Ультима Вигилис или при двух резолюциях сразу — «Эксперименты с другими измерениями» и «Комитет галактических угроз». Через 25 лет достаточно одной из них, прыжкового двигателя у обычной империи или другого раннего условия. Через 50 лет начинается обычная проверка. Тип кризиса и случайный выбор влияют на результат.</details><p>Это возможные даты проверки. Вторжение может начаться позже.</p></details>`:player?`<div class="crBase"><b>До выбора бонуса</b><p>Обычно нужны три других бонуса за стремление и независимость. Должность хранителя и титул императора блокируют выбор.</p><p>Другой путь кризиса, амбиция, происхождения «Несущие погибель» и «Путь в небо открыт каждому» несовместимы с этими путями.</p>${pick!==11?'<p>Империям дикой природы этот вариант недоступен.</p>':''}</div>`:''}</aside>
- <article><div class="crHero"><img alt="" src="${images[art]}"><div><small>${dlc}</small><h3>${name}</h3><p>${intro}</p></div></div>
+ <article tabindex="0" aria-label="Карточка кризиса"><button type="button" class="returnIndex">← К списку</button><div class="crHero"><img alt="" src="${images[art]}"><div><small>${dlc}</small><h3>${name}</h3><p>${intro}</p></div></div>
  <div class="crFirst"><small>${player?'Цель':'Первым делом'}</small>${first}</div>
  <div class="crBody"><div><h4>${player?'Путь к победе':'Порядок действий'}</h4><ol>${[a,b,c].map(l=>'<li>'+l+'</li>').join('')}</ol></div>
  <div class="crTactics"><h4>${player?'Как помешать сопернику':'Как собрать флот'}</h4><p>${enemy}</p><div class="crKit">${player?'<span><img alt="" src="'+images[weapon]+'">'+w+'</span><span>Финал · '+p+'</span>':gear(weapon,w)+gear(protect,p)}</div>${player?'':'<a href="#builder">Открыть конструктор ↗</a>'}</div></div>
@@ -4409,6 +4691,10 @@ function draw(){
 host.addEventListener('input',e=>{if(e.target.matches('input'))dates()});
 host.addEventListener('click',async e=>{
  const btn=e.target.closest('button');if(!btn)return;
+ if(btn.classList.contains('returnIndex')){
+  const row=host.querySelector('[data-pick][aria-pressed=true]');
+  row.focus({preventScroll:true});row.scrollIntoView({block:'center'});return
+ }
  const {group,pick:id,episode,study}=btn.dataset;
  if(episode){
  const out=host.querySelector('output');out.textContent='Открываю квест…';
@@ -4417,7 +4703,14 @@ host.addEventListener('click',async e=>{
  catch{out.textContent='Квест недоступен. Попробуй обновить страницу.'}return}
  if(study){location.hash='research';showTech(study);return}
  if(group!==undefined)pick=[0,4,8,9][+group];else if(id!==undefined)pick=+id;else return;
- draw();host.querySelector(group!==undefined?'[data-group][aria-pressed=true]':'[data-pick][aria-pressed=true]').focus({preventScroll:true})
+ draw();
+ const back=host.querySelector('.returnIndex');
+ if(id!==undefined&&back.offsetWidth){
+  back.focus({preventScroll:true});back.scrollIntoView({block:'start'});return
+ }
+ const current=host.querySelector(group!==undefined?'[data-group][aria-pressed=true]':'[data-pick][aria-pressed=true]');
+ current.focus({preventScroll:true});
+ if(id!==undefined)current.scrollIntoView({block:'nearest'})
 });
 window.hubCrData=put=>rows.forEach((r,i)=>put('c',i,r[0],r.slice(3,14).join(' '),r[1],images[r[2]]));
 window.hubCrEdges=connect=>rows.forEach((r,i)=>r[14].forEach(([id])=>connect('c:'+i,'e:'+id)));
@@ -4472,31 +4765,78 @@ for(const a of tiles.slice(12,15)){
  function fitHint(){search.placeholder=compact.matches?'Поиск по атласу…':hint}
  compact.addEventListener('change',fitHint);
  fitHint();
- const panels=groups.map(([name,icon,ids])=>{
+ // На широком экране панели ссылок идут под всем рядом. На узком — сразу за своей кнопкой.
+ const buttons=[],panels=[],lists=[];
+ function toggle(i){
+  const show=lists[i].hidden;
+  for(const [j,button] of buttons.entries()){
+   const active=show&&i===j;
+   button.setAttribute('aria-expanded',String(active));
+   lists[j].hidden=!active;
+  }
+ }
+ for(const [i,[name,icon,ids]] of groups.entries()){
   const panel=document.createElement('section');
   panel.className='hubGroup';
   const heading=document.createElement('h3');
-  const label=detailedIcon(icon)+name;
-  const items=ids.map(id=>tiles[id]);
-  function expand(on){
-   heading.querySelector('button')?.setAttribute('aria-expanded',String(on));
-   for(const a of items)a.hidden=!on
-  }
-  function layout(){
-   if(!compact.matches){heading.innerHTML=label;expand(true);return}
-   const toggle=document.createElement('button');
-   toggle.type='button';
-   toggle.innerHTML=label;
-   toggle.onclick=()=>expand(toggle.getAttribute('aria-expanded')!=='true');
-   heading.replaceChildren(toggle);
-   expand(items.includes(document.activeElement))
-  }
-  panel.append(heading,...items);
-  compact.addEventListener('change',layout);
-  layout();
-  return panel
- });
+  const button=document.createElement('button');
+  button.type='button';
+  button.id='atlasGroup'+i;
+  button.innerHTML=detailedIcon(icon)+'<span>'+name+'</span>';
+  const list=document.createElement('div');
+  list.className='atlasBranch';
+  list.id='atlasBranch'+i;
+  list.hidden=true;
+  list.setAttribute('role','group');
+  list.setAttribute('aria-labelledby',button.id);
+  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-controls',list.id);
+  button.addEventListener('click',()=>toggle(i));
+  for(const id of ids)list.append(tiles[id]);
+  heading.append(button);
+  panel.append(heading);
+  buttons.push(button);
+  panels.push(panel);
+  lists.push(list)
+ }
  links.replaceChildren(...panels);
+ function placeBranches(){
+  const focused=document.activeElement;
+  for(const [i,list] of lists.entries()){
+   if(compact.matches)panels[i].append(list);
+   else links.append(list)
+  }
+  if(links.contains(focused)&&focused!==document.activeElement)focused.focus({preventScroll:true})
+ }
+ placeBranches();
+ compact.addEventListener('change',placeBranches);
+ for(const [i,panel] of panels.entries()){
+  // Цвет берём из тех же правил, что и у исходной плашки.
+  lists[i].style.setProperty('--tone',getComputedStyle(panel).getPropertyValue('--tone'))
+ }
+ links.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  const i=buttons.indexOf(e.target);
+  if(e.key==='Escape'){
+   const active=lists.findIndex(menu=>!menu.hidden);
+   if(active<0)return;
+   e.preventDefault();
+   toggle(active);
+   buttons[active].focus();
+   return
+  }
+  if(i<0)return;
+  if(e.key==='ArrowDown'&&!compact.matches){
+   e.preventDefault();
+   if(lists[i].hidden)toggle(i);
+   lists[i].firstElementChild.focus()
+  }
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();
+   const step=e.key==='ArrowLeft'?-1:1;
+   buttons[(i+step+buttons.length)%buttons.length].focus()
+  }
+ });
  const sheet=document.createElement('dialog');
  sheet.id='atlasMenu';
  sheet.setAttribute('aria-labelledby','atlasMenuTitle');
@@ -4763,13 +5103,36 @@ function draw(){
  if(!rows.length){get('.anDetail').innerHTML='<p>Попробуй другое название или сбрось фильтр.</p>';return}
  detail()
 }
+// Исходная цена — текст: сохраняем союзы, множители, пробелы и подписи.
+// Рисунок дублирует видимый ресурс и не попадает в речь экранного диктора.
+const resourceIcons={
+ 'энергокредитов':['#ffe089','M14 2 4 14h7l-1 8 10-13h-7z'],
+ 'минералов':['#ff9789','M2 9l5-6h10l5 6-10 12zM2 9h20M8 9l4 12 4-12-4-6z'],
+ 'сплавов':['#d9b4ff','M2 10l6-6h14l-6 6zM2 10v7h14l6-6V4M16 10v7'],
+ 'пищи':['#b2eb85','M3 19C2 9 10 5 21 3c-1 12-6 19-16 16M3 22 15 10M9 16v-5M9 16h6'],
+ 'единства':['#80ebff','M12 2l9 6v8l-9 6-9-6V8zM3 8l9 6 9-6M12 14v8M8 7l4-2 4 2-4 3z'],
+ 'нанитов':['#a8c6dc','M6 3l4 2v5l-4 2-4-2V5zM17 3l4 2v5l-4 2-4-2V5zM12 12l4 2v5l-4 2-4-2v-5z'],
+ 'зро':['#c8a9ff','M12 2C10 8 4 11 5 16c1 7 13 7 14 0 1-5-5-8-7-14zM8 16q1 3 4 3'],
+ 'влияния':['#c1a8ff','M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM12 9v6M9 12h6'],
+ 'астральных нитей':['#87e2fe','M2 6q5-7 10 5t10 5M2 11q5-7 10 5t10 5M2 16q5 7 10-5t10-5'],
+ 'малых артефактов':['#fab278','M4 19 8 3l6 3 6 15-8-4zM8 3l4 14 2-11']
+};
+const pricePart=new RegExp(String.raw`(\d[\d\u00a0\u202f ]*)(\s+)(${Object.keys(resourceIcons).join("|")})(?![а-яё])`,"g");
+function costMarkup(text){
+ return h(text).replace(pricePart,(label,n,gap,name)=>{
+  const [ink,path]=resourceIcons[name];
+  return '<span class="anResource"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="'+ink+'" fill-opacity=".16" stroke="'+ink+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><strong>'+n+'</strong>'+gap+name+'</span>'
+ })
+}
 function detail(){
  const id=sel[mode],x=items[id],z=prec.findIndex(a=>a.r===id),related=pg?'z:'+id:'r:'+id;
  window.pilotRecent?.(related,x.name);const head='<div class="anHead"><img alt="" src="'+x.pic+'"><div><small>'+h(x.s)+'</small><h2>'+h(x.name)+'</h2></div></div>';
  const trail=x.series?'<div class="anSeries">'+x.series.map((n,i)=>'<button aria-label="'+h(rel[n].name)+'" data-aj="relics" data-id="'+n+'" aria-pressed="'+(id===n)+'"><img src="'+rel[n].pic+'" alt="">'+(i+1)+'</button>').join('')+'</div>':'';
  const steps='<h3>'+(pg?'Как пройти цепочку':'Как получить')+'</h3><ol>'+x.steps.map(s=>'<li>'+h(s)+'</li>').join('')+'</ol>';
- const loot=pg?'<h3>Награда</h3><p>'+h(x.reward)+'</p>'+(x.r?jump('relics',x.r,rel[x.r].name):'<b>Собственной реликвии у Первой лиги нет.</b>')+(x.tech?'<h3>Тайны предтеч</h3><p>После завершения цепочки потрать <strong>750</strong> малых артефактов на изучение тайн и выполни особый проект.</p><button data-hgo="t:'+x.tech+'">'+h(x.t)+' ↗</button>':''):'<div class="anEffects"><div><h3>Постоянный эффект</h3>'+mark(x.p)+'</div><div><h3>'+(x.days?'При активации':'Следующий этап')+'</h3>'+mark(x.a)+'</div></div>'+(x.days?'<p class="anCost">Активация · '+h(x.cost)+'<br>Базовая перезарядка · '+x.days+' дн.</p>':'');
- get('.anDetail').innerHTML=head+trail+steps+loot+'<div class="anMore">'+(z>=0?jump('precursors',z,prec[z].name):'')+'<div class="anRefs"></div></div>'+(x.desc?'<p class="anDesc">'+h(x.desc)+'</p>':'');
+ const loot=pg?'<h3>Награда</h3><p>'+h(x.reward)+'</p>'+(x.r?jump('relics',x.r,rel[x.r].name):'<b>Собственной реликвии у Первой лиги нет.</b>')+(x.tech?'<h3>Тайны предтеч</h3><p>После завершения цепочки потрать '+costMarkup('750 малых артефактов')+' на изучение тайн и выполни особый проект.</p><button data-hgo="t:'+x.tech+'">'+h(x.t)+' ↗</button>':''):'<div class="anEffects"><div><h3>Постоянный эффект</h3>'+mark(x.p)+'</div><div><h3>'+(x.days?'При активации':'Следующий этап')+'</h3>'+mark(x.a)+'</div></div>';
+ const activation=!pg&&x.days?'<p class="anCost">Активация · '+costMarkup(x.cost)+'<br><span class="anDelay">Базовая перезарядка · '+x.days+' дн.</span></p>':'';
+ get('.anDetail').scrollTop=0;
+ get('.anDetail').innerHTML='<button type="button" class="returnIndex">← К списку</button>'+head+activation+trail+steps+loot+'<div class="anMore">'+(z>=0?jump('precursors',z,prec[z].name):'')+'<div class="anRefs"></div></div>'+(x.desc?'<p class="anDesc">'+h(x.desc)+'</p>':'');
  const refs=get('.anRefs');
  Promise.resolve(window.ancReady()).then(()=>{refs.innerHTML=(x.e&&window.ancHas('e:'+x.e)?'<button data-hgo="e:'+x.e+'">Открыть квест ↗</button>':'')+window.ancLinks(related)})
 }
@@ -4777,13 +5140,23 @@ window.ancSelect=(k,id)=>{sel[k]=String(id);if(location.hash==='#'+k)window.ancO
 window.ancOpen=k=>{
  mode=k;items=sets[k];pg=k==='precursors';
  const cats=[...new Set(Object.values(items).map(x=>x.group||x.s))].sort((a,b)=>a.localeCompare(b,'ru'));
- box.innerHTML='<div class="anNav"><a href="#precursors" aria-current="'+pg+'">Предтечи</a><a href="#relics" aria-current="'+(!pg)+'">Реликвии</a></div><div class="anLayout"><div class="anList"><div class="anSearch"><input type="search" aria-label="Найти в разделе" placeholder="'+(pg?'Цивилизация или награда':'Название, эффект или квест')+'"><select aria-label="Источник"><option value="">Все источники</option>'+cats.map(c=>'<option>'+h(c)+'</option>').join('')+'</select><span class="anCount"></span></div><div class="anGrid"></div></div><div class="anDetail"></div></div>';
+ box.innerHTML='<div class="anNav"><a href="#precursors" aria-current="'+pg+'">Предтечи</a><a href="#relics" aria-current="'+(!pg)+'">Реликвии</a></div><div class="anLayout"><div class="anList"><div class="anSearch"><input type="search" aria-label="Найти в разделе" placeholder="'+(pg?'Цивилизация или награда':'Название, эффект или квест')+'"><select aria-label="Источник"><option value="">Все источники</option>'+cats.map(c=>'<option>'+h(c)+'</option>').join('')+'</select><span class="anCount"></span></div><div class="anGrid"></div></div><div class="anDetail" role="region" aria-label="Карточка" tabindex="0"></div></div>';
  get('input').oninput=draw;get('select').onchange=draw;draw();
  const chosen=get('[aria-pressed=true][data-aid]'),grid=get('.anGrid');if(chosen)grid.scrollTop=Math.max(0,chosen.offsetTop-10);window.scrollTo(0,0)
 };
 box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.aj)window.ancSelect(b.dataset.aj,b.dataset.id);
- if(b.dataset.aid){sel[mode]=b.dataset.aid;get('[data-aid][aria-pressed=true]')?.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');detail();if(innerWidth<800)get('.anDetail').scrollIntoView({block:'start'})}
+ if(b.classList.contains('returnIndex')){
+  const row=get('.anList [aria-pressed=true]')||get('input');
+  row.focus({preventScroll:true});row.scrollIntoView({block:'center'});return
+ }
+ if(b.dataset.aid){sel[mode]=b.dataset.aid;get('[data-aid][aria-pressed=true]')?.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');detail();
+  const panel=get('.anDetail');
+  const back=panel.querySelector('.returnIndex');
+  if(back.offsetHeight){
+   back.focus({preventScroll:true});
+   panel.scrollIntoView({block:'start'})
+  }}
 })
 })();
 ;(()=>{
@@ -4804,7 +5177,8 @@ function detail(){
  const idx=picks[active],plan=plans[idx],colors=['#f2c7b0','#f6d27d','#72cbff','#80efd3'];
  const values='<div class="wildStats">'+r.stats.map((v,i)=>'<span style="--color:'+colors[i]+'"><small>'+['Корпус','Броня','Щиты','Дальность'][i]+'</small><b>'+(i===3&&!v?'Ангар':v.toLocaleString('ru-RU'))+'</b></span>').join('')+'</div><small class="wildExplain">По файлам игры · '+(active===1?'центральная станция':active===4?'один улей':'один игровой проект')+'. Базовая защита без бонусов партии. Дальность указана для самого дальнобойного орудия, без учёта авиации.</small>';
  const recommend=plan?'<button class="wildPlan" data-hgo="s:'+idx+'">'+detailedIcon(2)+'<span>'+plan.ship+' · '+plan.role+' ↗</span></button><small class="wildExplain">Откроется проект в конструкторе с учётом твоих правок. Сверь оборудование перед боем.</small>':'';
- get('.anDetail').innerHTML='<div class="faBanner"><img alt="" src="'+art[r.img]+'"><div><small>'+esc(r.group)+' · '+esc(r.source)+'</small><h2>'+esc(r.name)+'</h2></div></div>'+
+ get('.anDetail').scrollTop=0;
+ get('.anDetail').innerHTML='<button type="button" class="returnIndex">← К списку</button><div class="faBanner"><img alt="" src="'+art[r.img]+'"><div><small>'+esc(r.group)+' · '+esc(r.source)+'</small><h2>'+esc(r.name)+'</h2></div></div>'+
  values+'<h3>Порядок действий</h3><ol>'+r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+
  '<div class="anEffects"><div class="wildAdvice"><h3>Совет по тактике</h3>'+esc(r.combat)+recommend+'</div><div><h3>Что получишь</h3>'+esc(r.loot)+(reward?'<button class="faReward" data-hgo="r:'+r.reward+'"><img alt="" src="'+reward[2]+'">'+esc(reward[0])+' ↗</button>':'')+'</div></div>'+
  '<details class="faGear"><summary>Оснащение из игры · '+r.modules.length+'</summary><p>Один из игровых проектов. Количество указано для одной особи или одной станции. В других вариантах состав может отличаться.</p><div>'+r.modules.map(([n,c,p,d])=>'<span>'+(p?'<img alt="" src="'+art[p]+'">':'')+esc(n)+' <b>×'+c+'</b>'+(d?'<small>Дальность · '+d+'</small>':'')+'</span>').join('')+'</div></details><div class="faRefs"></div>';
@@ -4823,9 +5197,15 @@ function draw(){
 }
 window.faunaOpen=(id)=>{
  if(id!==undefined)active=Number(id);
- box.innerHTML='<div class="anNav"><h2>Левиафаны и фауна</h2></div><div class="anLayout"><div class="anList"><div class="anSearch"><input aria-label="Найти существо" type="search" placeholder="Существо, награда или оружие"><select aria-label="Группа"><option value="">Все группы</option>'+[...new Set(rows.map(r=>r.group))].map(s=>'<option>'+s+'</option>').join('')+'</select><span class="anCount"></span></div><div class="faList"></div></div><div class="anDetail"></div></div>';
+ box.innerHTML='<div class="anNav"><h2>Левиафаны и фауна</h2></div><div class="anLayout"><div class="anList"><div class="anSearch"><input aria-label="Найти существо" type="search" placeholder="Существо, награда или оружие"><select aria-label="Группа"><option value="">Все группы</option>'+[...new Set(rows.map(r=>r.group))].map(s=>'<option>'+s+'</option>').join('')+'</select><span class="anCount"></span></div><div class="faList"></div></div><div class="anDetail" role="region" aria-label="Карточка существа" tabindex="0"></div></div>';
  get('input').oninput=draw;get('select').onchange=draw;
- get('.faList').onclick=e=>{const b=e.target.closest('[data-fa]');if(!b)return;active=Number(b.dataset.fa);get('.faList [aria-pressed=true]').setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');detail();if(innerWidth<=799)get('.anDetail').scrollIntoView({block:'start'});else window.scrollTo(0,0)};
+ get('.faList').onclick=e=>{const b=e.target.closest('[data-fa]');if(!b)return;active=Number(b.dataset.fa);get('.faList [aria-pressed=true]').setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');detail();
+  const panel=get('.anDetail'),back=panel.querySelector('.returnIndex');
+  if(back.offsetHeight){
+   back.focus({preventScroll:true});panel.scrollIntoView({block:'start'})
+  }
+ };
+
  draw();get('.faList').scrollTop=get('.faList [aria-pressed=true]').offsetTop;window.scrollTo(0,0)
 };
 })();
@@ -5188,6 +5568,10 @@ addEventListener('DOMContentLoaded',incoming,{once:true});
 dlg.addEventListener('click',e=>{const b=e.target.closest('[data-pjump]');if(b)jump(b.dataset.pjump)});
 })();
 {
+ // Числа обновляет штатный расчёт. Для клавиатуры озвучиваем итог после смены модуля.
+ const power=document.getElementById('balance');
+ power.setAttribute('role','status');
+ power.setAttribute('aria-atomic','true');
  const narrowFleet=matchMedia('(max-width:1080px)');
  for(const button of document.querySelectorAll('.fleetSheet .preview')){
   const cell=button.closest('td');
@@ -5619,7 +6003,7 @@ window.refreshLoadout=function(id){
  if(!text)return;
  if(gun){
   const area=document.createElement('div');area.className='weaponStats';
-  area.innerHTML=metric('Урон',gun.lo+'–'+gun.hi)+metric('Дальность',(gun.near||0)+'–'+gun.r)+metric('Точность',pct(gun.acc))+metric('Слежение',pct(gun.tr))+metric('Энергия','−'+cost(id,p))+metric('Обход щитов',pct(gun.sp));
+  area.innerHTML=metric('Урон',gun.lo+'–'+gun.hi)+metric('Дальность',(gun.near||0)+'–'+gun.r)+metric('Точность',pct(gun.acc))+metric('Слежение',pct(gun.tr))+metric('Энергия','−'+cost(id,p),'power')+metric('Обход щитов',pct(gun.sp));
   const layers=document.createElement('div');layers.className='layers';
   for(const [key,name,sty,bypass] of [['s','Щиты','shield',gun.sp],['a','Броня','armor',gun.ap],['h','Корпус','hp',0]]){
    const boost=gun[key];
