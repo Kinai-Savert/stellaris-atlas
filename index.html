@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Stellaris Atlas · 4.6.2</title>
-<meta name="atlas-build" content="d88ec383531bb7"><script>(()=>{
-const files={"evtZip": "atlas-56fd8d5adc570935.bin", "achZip": "atlas-ee25a253e689d709.bin", "ldZip": "atlas-66e82bd938c5bb0d.bin", "meshData": "atlas-2526c63181deec47.bin", "audio4": "atlas-53caf6c68ee074a9.mp3", "audio5": "atlas-3e08f34cc12c48d0.mp3", "sky": "atlas-6019b5087fe16749.png", "sky7": "atlas-a8166d4a0e5b3a14.png", "components": "atlas-0d4c7e49ff06d26b.bin", "ships": "atlas-ca0e7425293bdb77.bin", "research": "atlas-63f2565a06637a49.bin", "bio": "atlas-dc5003048b7a8609.bin", "traditions": "atlas-8c5710fa295575df.bin", "perks": "atlas-63f2ed14beb50cfc.bin", "crises": "atlas-8d129e992d39bc44.bin", "relics": "atlas-a73542e6689823ae.bin", "precursors": "atlas-56075d51318a0053.bin", "fauna": "atlas-5b3171c5167a6b3d.bin"},tasks=new Map();
+<meta name="atlas-build" content="edf52eda779f9b"><script>(()=>{
+const files={"evtZip": "atlas-56fd8d5adc570935.bin", "achZip": "atlas-ee25a253e689d709.bin", "ldZip": "atlas-66e82bd938c5bb0d.bin", "meshData": "atlas-2526c63181deec47.bin", "audio4": "atlas-53caf6c68ee074a9.mp3", "audio5": "atlas-3e08f34cc12c48d0.mp3", "sky": "atlas-6019b5087fe16749.png", "sky7": "atlas-8cb3da1b94fb6649.png", "sky8": "atlas-84e8e7c3d40b98e3.png", "components": "atlas-0d4c7e49ff06d26b.bin", "ships": "atlas-ca0e7425293bdb77.bin", "research": "atlas-63f2565a06637a49.bin", "bio": "atlas-dc5003048b7a8609.bin", "traditions": "atlas-8c5710fa295575df.bin", "perks": "atlas-63f2ed14beb50cfc.bin", "crises": "atlas-8d129e992d39bc44.bin", "relics": "atlas-a73542e6689823ae.bin", "precursors": "atlas-56075d51318a0053.bin", "fauna": "atlas-5b3171c5167a6b3d.bin"},tasks=new Map();
 function report(label,retry){
  let note=document.getElementById('atlasNetwork');
  if(!note){note=document.createElement('div');note.id='atlasNetwork';note.setAttribute('role','status');note.style.cssText='position:fixed;z-index:999999;bottom:15px;left:50%;transform:translateX(-50%);padding:12px 18px;border:1px solid #4ebeca;background:#051b2b;color:#cdfcff;border-radius:10px;font:15px Play,Arial;max-width:92vw';document.body.append(note)}
@@ -1831,14 +1831,13 @@ body.cxOpen #cxDetail :is(.qFlow,.hubLinks div){max-height:none;overflow:visible
  body.atHome #home #homeTiles.mapMode{
   position:absolute;inset:0;display:block;max-width:none;width:100%;height:100%;min-height:0;margin:0;padding:0;pointer-events:none;
   }
- #home #homeTiles.mapMode :is(.stellarMap,.sunSurface,.globe){background-image:url(atlas-a8166d4a0e5b3a14.png)!important
+ #home #homeTiles.mapMode .stellarMap{background-image:url(atlas-8cb3da1b94fb6649.png)!important
  }
  #homeTiles.mapMode [hidden]{display:none!important}
  .stellarMap,.starButtons,.solarView,.stellarMap>svg,.solarView>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
  /* Иллюстрация и интерактивная разметка используют один прямоугольник 1586 × 992. */
  .stellarMap,.starButtons{width:min(100%,calc(100dvh * 1586 / 992));height:auto;aspect-ratio:1586/992;margin:auto}
  .stellarMap{background-size:contain;background-repeat:no-repeat;mask-image:linear-gradient(transparent 27.1%,black 31%,black 95%,transparent),linear-gradient(90deg,transparent,black min(8%,max(0px,50vw - 79.94dvh)),black max(92%,calc(100% - (50vw - 79.94dvh))),transparent);mask-composite:intersect;will-change:transform;opacity:.97}
- .stellarMap svg path{fill:none;stroke:#c1faff;stroke-dasharray:2 27 21 700;stroke-linecap:round;stroke-width:1.6;opacity:.9}
  #home #homeTiles.mapMode .sysTarget{position:absolute;inset:0;width:100%;height:100%;border:none;padding:0;margin:0;box-shadow:none;background:none;pointer-events:none;outline:none;transform:none}
  #homeTiles.mapMode .sysTarget:before,#homeTiles.mapMode .sysTarget:after{display:none}
  #homeTiles.mapMode .sysTarget span{position:absolute;display:block;transform:translate(-50%,-50%);box-sizing:border-box}
@@ -1850,13 +1849,13 @@ body.cxOpen #cxDetail :is(.qFlow,.hubLinks div){max-height:none;overflow:visible
  #homeTiles .sysTarget:is(:hover,:focus-visible) .captionHot{box-shadow:0 0 20px color-mix(in srgb,var(--hue) 45%,transparent);outline:2px solid var(--hue);background:#bbffff10}
  #homeTiles .sysTarget:is(:hover,:focus-visible) .sunHot::before{opacity:1}
  #home #homeTiles.mapMode :is(.solarView,.stellarMap)>svg{position:absolute;inset:0;display:block;margin:0;width:100%;height:100%;max-width:none;transform:none;filter:none}
- .solarView:before{content:"";position:absolute;inset:0;opacity:.7;background:radial-gradient(ellipse 28vh 28vh at 48% 58%,color-mix(in srgb,var(--hue) 51%,transparent),transparent 79%)}
- .solarView{background:radial-gradient(ellipse 55% 48% at 48% 58%,color-mix(in srgb,var(--hue) 9%,transparent),transparent),radial-gradient(ellipse 57% 42% at 48% 61%,#01081129,transparent)}
+ .solarView:before{content:"";position:absolute;inset:0;opacity:.7;background:radial-gradient(ellipse 28vh 28vh at 48% 53%,color-mix(in srgb,var(--hue) 51%,transparent),transparent 79%)}
+ .solarView{background:radial-gradient(ellipse 55% 48% at 48% 53%,color-mix(in srgb,var(--hue) 9%,transparent),transparent),radial-gradient(ellipse 57% 42% at 48% 56%,#01081129,transparent)}
  .solarView svg g{fill:none;stroke:var(--hue);stroke-opacity:.38}
- .solarView svg{mask-image:radial-gradient(ellipse 11% 3.8% at 48% 69%,transparent 52%,black)}
+ .solarView svg{mask-image:radial-gradient(ellipse 11% 3.8% at 48% 64%,transparent 52%,black)}
  .solarView svg ellipse{vector-effect:non-scaling-stroke;stroke-width:1px}
  #homeTiles .sunSurface,#homeTiles .solarTitle,#homeTiles a.world{position:absolute;transform:translate(-50%,-50%);display:block;text-align:center}
- .sunSurface{width:32vh;aspect-ratio:1;mask-image:radial-gradient(closest-side,black 35%,transparent 61%);border-radius:50%}
+ .sunSurface{position:absolute}
  #home #homeTiles.mapMode .solarTitle{font:700 clamp(20px,2.9vh,32px)/1.2 Play,sans-serif;color:var(--hue);text-shadow:0 2px 4px #000,0 0 12px var(--hue);white-space:nowrap}
  #home #homeTiles.mapMode .galaxyReturn,#home #homeTiles.mapMode .worldTitle{
   border-radius:7px;border:1px solid color-mix(in srgb,var(--hue) 62%,#00121c);border-top:2px solid var(--hue);
@@ -1874,24 +1873,17 @@ body.cxOpen #cxDetail :is(.qFlow,.hubLinks div){max-height:none;overflow:visible
  #home #homeTiles.mapMode a.world .globe{
   width:100%;height:100%;display:block;border-radius:50%;
   box-shadow:0 0 26px color-mix(in srgb,var(--hue) 22%,transparent),inset 0 0 2px #ffffff72;
-  transition:transform .24s,box-shadow .24s
+  transition:box-shadow .24s
  }
  #home #homeTiles.mapMode .worldTitle{position:absolute;display:block;left:50%;top:calc(100% + 1.45vh);transform:translateX(-50%);color:color-mix(in srgb,var(--hue) 56%,white)}
- #home #homeTiles.mapMode a.world:is(:hover,:focus-visible) .globe{box-shadow:0 0 35px var(--hue),0 0 0 1px var(--hue);transform:scale(1.09)}
+ #home #homeTiles.mapMode a.world:is(:hover,:focus-visible) .globe{box-shadow:0 0 35px var(--hue),0 0 0 1px var(--hue);transform:none}
  #home #homeTiles.mapMode a.world:is(:hover,:focus-visible) .worldTitle,#home #homeTiles.mapMode .galaxyReturn:is(:hover,:focus-visible){outline:2px solid var(--hue);color:white;box-shadow:0 0 20px color-mix(in srgb,var(--hue) 40%,transparent)}
- #home #homeTiles.mapMode .globe:after{
-  content:"";position:absolute;display:block;inset:0;border-radius:50%;
-  background:radial-gradient(circle at 11% 23%,#fff7,transparent 29%,#01051109 46%,#03071885 76%,#000512eb 100%);
-  box-shadow:inset 0 0 5px #fff5;
- }
  #home #homeTiles.mapMode .globe{position:relative}
  #home #homeTiles.mapMode .worldTitle{padding:8px 13px}
  #home #homeTiles.mapMode .worldTitle.aboveOrbit{top:auto;bottom:calc(100% + 1.45vh)}
  @media(prefers-reduced-motion:no-preference){
-  .stellarMap svg path{animation:mapCourse 8s linear infinite}
   .stellarMap{animation:skyLight 7s ease-in-out infinite alternate}
   @keyframes skyLight{from{filter:brightness(.98)}to{filter:brightness(1.04)}}
-  @keyframes mapCourse{to{stroke-dashoffset:-750}}
   .starButtons .sunHot,.sunSurface{animation:mapFlash 3.8s alternate infinite ease-in-out}
   .starButtons button:nth-child(even) .sunHot{animation-delay:-2s}
   @keyframes mapFlash{from{filter:brightness(.93)}to{filter:brightness(1.23)}}
@@ -1900,6 +1892,117 @@ body.cxOpen #cxDetail :is(.qFlow,.hubLinks div){max-height:none;overflow:visible
   #home #homeTiles.mapMode a.world .globe{transition:none}
  }
 }
+@media(min-width:1000px){
+ #home #homeTiles.mapMode .stellarMap svg :is(path,circle){pointer-events:none;stroke-dasharray:none;animation:none;fill:none;stroke-width:1.55}
+
+ #home #homeTiles.mapMode .sysTarget .captionHot,
+ #home #homeTiles.mapMode a.world .worldTitle,
+ #home #homeTiles.mapMode .galaxyReturn{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.45em;
+  border:none;outline:none;border-radius:0;box-shadow:none;background:var(--hue);
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+  color:color-mix(in srgb,var(--hue) 77%,#fff);text-transform:none;text-shadow:none;
+  isolation:isolate;white-space:nowrap;letter-spacing:0;font:700 clamp(14px,2vh,21px)/1.2 Play,"Segoe UI",sans-serif
+ }
+ #home #homeTiles.mapMode .sysTarget .captionHot:before,
+ #home #homeTiles.mapMode .worldTitle:before,
+ #home #homeTiles.mapMode .galaxyReturn:before{
+  content:"";display:block;position:absolute;inset:1px 1px 1px 5px;
+  clip-path:inherit;background:linear-gradient(114deg,color-mix(in srgb,var(--hue) 15%,#02111b),#030e1b 66%);z-index:-1
+ }
+ #home #homeTiles.mapMode .sysTarget .captionHot{
+  height:6.25%;font:700 clamp(13px,min(2.42dvh,2vw),33px)/1.18 Play,"Segoe UI",sans-serif;
+  contain:layout;gap:.48em
+ }
+ #home #homeTiles.mapMode .captionHot :is(b,i){position:static;display:block;font:inherit;color:inherit;pointer-events:none;white-space:nowrap;margin:0;padding:0;text-transform:none;text-shadow:none}
+ #home #homeTiles.mapMode .captionHot i{font:400 1.15em/1 "Segoe UI Symbol",sans-serif}
+ #home #homeTiles.mapMode :is(.captionHot,.solarTitle)>svg{
+  position:static;flex:none;display:block;inset:auto;transform:none;width:1.29em;height:1.29em;pointer-events:none;color:var(--hue);filter:none
+ }
+ #home #homeTiles.mapMode .sysTarget:is(:hover,:focus-visible) .captionHot,
+ #home #homeTiles.mapMode a.world:is(:hover,:focus-visible) .worldTitle,
+ #home #homeTiles.mapMode .galaxyReturn:is(:focus-visible,:hover){
+  background:#ebffff;color:white;outline:none;box-shadow:none
+ }
+ #home #homeTiles.mapMode .sysTarget:is(:hover,:focus-visible) .captionHot:before,
+ #home #homeTiles.mapMode a.world:is(:hover,:focus-visible) .worldTitle:before,
+ #home #homeTiles.mapMode .galaxyReturn:is(:focus-visible,:hover):before{
+  background:linear-gradient(100deg,color-mix(in srgb,var(--hue) 34%,#020e17),#0b2233);inset:2px 2px 2px 6px
+ }
+ body.atHome #home:has(.inSystem):not(:has(#empire:target)){padding:0}
+ body.atHome #home:has(.inSystem) h1{
+  display:flex;align-items:center;gap:12px;position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:clamp(265px,26vw,435px);height:56px;padding:0;margin:0;pointer-events:none
+ }
+ body.atHome #home:has(.inSystem) h1 #compass{width:24%;height:auto;margin:0}
+ body.atHome #home:has(.inSystem) h1 #wordmark{width:72%;height:auto;margin:0}
+ body.atHome #home:has(.inSystem) #hubTop{width:32%;max-width:640px;margin:6px 2.4% 0 auto;z-index:10}
+ #home #homeTiles.mapMode.inSystem:before{content:"";position:absolute;display:block;inset:0 0 auto;width:100%;height:56px;background:#020c16e6;border-bottom:1px solid #185063;z-index:1}
+ #home #homeTiles.mapMode .galaxyReturn{left:2.4%;top:8px;min-height:40px;height:40px;font-size:15px;z-index:3;letter-spacing:0}
+ #home #homeTiles.mapMode .solarTitle{
+  display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;
+  font:700 clamp(18px,2.55vh,30px)/1.25 Play,sans-serif;
+  padding:6px 14px;background:#020914ed;color:var(--hue);border-radius:3px;text-shadow:none
+ }
+ #home #homeTiles.mapMode :is(.sunSurface,.globe){
+  background-image:url(atlas-84e8e7c3d40b98e3.png)!important;
+  background-size:600% 400%;background-repeat:no-repeat;background-position:var(--cell);
+  position:relative;display:block;box-sizing:border-box;aspect-ratio:1;border-radius:50%;
+ }
+ #home #homeTiles.mapMode .sunSurface{
+  position:absolute;width:clamp(86px,12.5vh,170px);mask:none;
+  box-shadow:0 0 7px 3px #fffed3,0 0 26px 8px var(--hue),0 0 68px 9px color-mix(in srgb,var(--hue) 50%,transparent);
+ }
+ #home #homeTiles.mapMode .sunSurface:after{
+  content:"";position:absolute;inset:-85%;border-radius:50%;
+  background:repeating-conic-gradient(from 13deg,#fff5 0,transparent 1.6deg 6.7deg,#ffe49933 7deg,transparent 7.9deg 15deg);
+  mask-image:radial-gradient(closest-side,transparent 35%,#000b 38%,transparent 73%)
+ }
+ #home #homeTiles.mapMode a.world .globe{box-shadow:0 0 14px #000b,0 0 22px color-mix(in srgb,var(--hue) 24%,transparent)}
+ #home #homeTiles.mapMode a.world:is(:focus-visible,:hover) .globe{transform:none;box-shadow:0 0 0 2px var(--hue),0 0 24px var(--hue)}
+ #home #homeTiles.mapMode a.world .worldTitle{
+  padding:8px 13px 8px 16px;font-size:clamp(13px,min(2.04vh,1.56vw),21px);top:calc(100% + 24px);
+  color:color-mix(in srgb,var(--hue) 41%,white)
+ }
+ #home #homeTiles.mapMode a.world .aboveOrbit{top:auto;bottom:calc(100% + 24px)}
+ #home #homeTiles.mapMode a.world:after{
+  content:"";display:block;position:absolute;inset:calc(100% + 8px) auto auto 50%;background:var(--hue);width:1px;height:16px;opacity:.8
+ }
+ #home #homeTiles.mapMode a.world:has(.aboveOrbit):after{top:auto;bottom:calc(100% + 8px)}
+ #home #homeTiles.mapMode .solarView:before{opacity:.42}
+ #home #homeTiles.mapMode .solarView>svg{opacity:.84}
+ @media(prefers-reduced-motion:no-preference){
+  #home:has(.inSystem) .solarView .world{animation:arrival .55s .52s both ease-out}
+  @keyframes arrival{from{opacity:0}to{opacity:1}}
+ }
+}@media(min-width:1000px){
+ #home #homeTiles.mapMode .sysTarget .captionHot{
+  width:max-content;max-width:none;padding-inline:1.04em .96em;
+  font-size:clamp(13px,min(2.23dvh,1.395vw),34px);gap:.52em
+ }
+ #home #homeTiles.mapMode .captionHot>*{flex:0 0 auto}
+ #home #homeTiles.mapMode .stellarMap svg circle{fill:#8ffaff;stroke:#0b455c;stroke-width:1.3}
+ #home #homeTiles.mapMode .stellarMap svg path{stroke-width:1.55;filter:drop-shadow(0 0 3px #15baff88)}
+ #home #homeTiles.mapMode .stellarMap svg.still path+path{display:none}
+ #home #homeTiles.mapMode .solarTitle{font-size:clamp(16px,min(2.55vh,1.9vw),30px)}
+ #home #homeTiles.mapMode a.world{width:min(var(--size),var(--worldWidth));height:auto;aspect-ratio:1}
+ #home #homeTiles.mapMode a.world:not(:hover,:focus-visible){filter:none!important}
+ #home #homeTiles.mapMode a.world .globe{box-shadow:none;filter:none}
+ #home #homeTiles.mapMode a.world:not(:hover,:focus-visible) .globe{box-shadow:none!important}
+ #home #homeTiles.mapMode .sunSurface{width:var(--diameter);box-shadow:0 0 6px var(--corona),0 0 24px 6px var(--corona),0 0 70px 12px color-mix(in srgb,var(--corona) 45%,transparent)}
+ #home #homeTiles.mapMode .sunSurface:after{
+  background:radial-gradient(closest-side,var(--corona),transparent 80%);
+  mask-image:radial-gradient(closest-side,transparent 35%,#0007 38%,transparent 73%)
+ }
+ #home #homeTiles.mapMode a.world.rings .globe:before,
+ #home #homeTiles.mapMode a.world.rings .globe:after{
+  content:"";display:block;position:absolute;inset:-33%;
+  background:radial-gradient(closest-side,transparent 63%,#a7c7af77 64%,#adcbc5aa 69%,transparent 70%,#d1e4c995 73%,#afcdc2cc 84%,#71988faa 86%,transparent 87%,#c5dece88 89%,transparent 93%);
+  transform:scaleY(.21);pointer-events:none;clip-path:inset(50% 0 0 0)
+ }
+ #home #homeTiles.mapMode a.world.rings .globe:before{clip-path:polygon(0 0,100% 0,100% 50%,80% 50%,79% 0,21% 0,20% 50%,0 50%)}
+}
+
 </style>
 <audio id="ambience" preload="none" loop src="atlas-53caf6c68ee074a9.mp3"></audio><audio id="tap" preload="none" src="atlas-3e08f34cc12c48d0.mp3"></audio><canvas id="sky" aria-hidden="true"></canvas>
 <aside id="rail"><button id="railToggle" aria-label="Развернуть меню" title="Меню">☰</button><div id="shortNav"></div></aside>
@@ -6754,29 +6857,27 @@ if(['#battle','#simNotes'].includes(location.hash))loadBattle();
  // Координаты звёзд, подписей и силуэтов системы на исходной карте.
  const stars=[
   [271,411,45,264,550,270],
-  [377,724,48,428,879,246],
+  [377,724,48,428,895,246],
   [781,492,72,792,679,391],
-  [1151,735,54,1158,879,246],
+  [1151,735,54,1158,895,246],
   [1321,420,43,1334,550,252]
  ];
- const worlds={
-  lava:[375,449,53],earth:[439,783,51],ice:[1440,462,51],gas:[369,336,20],
-  moon:[1236,797,34],desert:[650,441,24],blue:[895,382,17],rock:[1035,773,26],
-  sea:[1217,377,25],rust:[209,362,17],night:[148,465,15],green:[678,577,35],crater:[504,798,22]
- };
  const textures=[
-  ['gas','lava','ice','rock','green','crater'],
-  ['earth','gas'],['desert','green','moon','blue','sea'],['rock','earth'],['ice','lava']
+  [0,1,2,3,4,5],
+  [6,7],[8,9,10,11,12],[13,14],[15,16]
  ];
  // Радиус орбиты, фаза в градусах и видимый диаметр. Координаты в долях окна.
  const layout=[
-  [[35,231,12.7],[16,350,8.8],[46,322,11.6],[41,161,8.2],[38,115,13.4],[29,29,8.9]],
+  [[35,231,12.7],[16,350,8.8],[46,322,11.6],[41,161,8.2],[38,115,13.4],[31,24,8.9]],
   [[21,140,14],[40,338,12]],
-  [[33,196,9],[40,254,11],[28,46,12],[44,133,7.7],[20,314,9,true]],
+  [[33,196,9],[40,254,11],[31.5,44,12],[44,133,7.7],[20,314,9,true]],
   [[38,223,12],[26,28,16]],
   [[28,155,14],[42,318,11]]
  ];
- const focusX=48,focusY=58,slope=-.122,inclination=.485;
+ const focusX=48,focusY=53,slope=-.122,inclination=.58;
+ function surface(element,index){
+  element.style.setProperty('--cell',(index%6)*20+'% '+Math.floor(index/6)*100/3+'%');
+ }
  function project([radius,phase,size]){
   const angle=phase*Math.PI/180;
   const dx=radius*Math.cos(angle);
@@ -6785,10 +6886,6 @@ if(['#battle','#simNotes'].includes(location.hash))loadBattle();
  }
  function place(e,x,y){
   e.style.left=x+'%';e.style.top=y+'%'
- }
- function crop(e,[x,y,r]){
-  e.style.backgroundSize=W*50/r+'% auto';
-  e.style.backgroundPosition=(x-r)*100/(W-2*r)+'% '+(y-r)*100/(H-2*r)+'%'
  }
  function node(t,cls,label){
   const e=document.createElement(t);
@@ -6819,14 +6916,93 @@ if(['#battle','#simNotes'].includes(location.hash))loadBattle();
    const focus=chart.contains(document.activeElement);
    const id=active??triggers.indexOf(document.activeElement);
    zoomAnimation?.cancel();
-   scene.remove();systems.remove();closeup.remove();
+   chart.classList.remove("inSystem");scene.remove();systems.remove();closeup.remove();
    chart.classList.remove('mapMode');
    if(focus)document.getElementById('atlasGroup'+Math.max(0,id))?.focus({preventScroll:true})
   }
  }
  const triggers=[];
  const svg='<svg viewBox="0 0 1586 992" preserveAspectRatio="none" aria-hidden="true">';
- scene.innerHTML=svg+['M271 411L522 376 650 451','M781 492L1090 373 1321 420','M271 411L282 658 377 724','M377 724L547 616 712 541','M1151 735L1017 616 877 531','M1151 735L1303 653 1321 420','M377 724L791 833 1151 735'].map((d,i)=>'<path d="'+d+'" style="animation-delay:-'+i*1.3+'s"/>').join('')+'</svg>';
+ // Концы каналов в координатах иллюстрации. Размер текста задаёт ширину порта.
+ function channelLights(){
+  const motion=matchMedia('(prefers-reduced-motion:reduce)');
+  const layer=document.createElementNS(svgNS,'svg');
+  layer.setAttribute('viewBox','0 0 1586 992');
+  layer.setAttribute('aria-hidden','true');
+  scene.append(layer);
+  let frame=0,beams=[];
+  function route(){
+   if(!systems.clientWidth)return;
+   const box=systems.getBoundingClientRect();
+   const ports=triggers.map(button=>{
+    const rect=button.querySelector('.captionHot').getBoundingClientRect();
+    const x=(rect.left+rect.width/2-box.left)*W/box.width;
+    const y=(rect.top+rect.height/2-box.top)*H/box.height;
+    const w=rect.width*W/box.width/2,h=rect.height*H/box.height/2;
+    return {left:[x-w,y],right:[x+w,y],bottom:[x,y+h],sw:[x-.42*w,y+h],se:[x+.42*w,y+h]}
+   });
+   const [m,d,r,e,t]=ports;
+   const paths=[
+    [m.bottom,'C264 632 191 611 191 738 S189 895 254 895 L',d.left],
+    [d.right,'C642 895 704 895',r.sw],
+    [r.se,'C872 841 908 895',e.left],
+    [e.right,'C1418 895 1420 814 1420 744 S1334 655',t.bottom],
+    [m.right,'C485 550 426 679',r.left],
+    [r.right,'C1155 679 1100 550',t.left]
+   ];
+   layer.innerHTML=paths.map(([start,curve,end],i)=>{
+    const path='M'+start+' '+curve+' '+end;
+    return '<g><defs><radialGradient id="jump'+i+'" gradientUnits="userSpaceOnUse" r="77"><stop stop-color="#99ffff"/><stop offset="1" stop-color="#38baff" stop-opacity="0"/></radialGradient></defs>'+
+     '<path d="'+path+'" stroke="#429cb9"/><path d="'+path+'" stroke="url(#jump'+i+')"/>'+
+     [start,end].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4"/>').join('')+'</g>'
+   }).join('');
+   beams=[...layer.children].map(g=>{
+    const path=g.querySelector('path');
+    return {path,len:path.getTotalLength(),gradient:g.querySelector('radialGradient'),ports:g.querySelectorAll('circle')}
+   });
+   sync()
+  }
+  function light(ms){
+   beams.forEach(({path,len,gradient,ports},i)=>{
+    const t=(ms/1000+2.7*i)%8;
+    const f=Math.min(1,t/4.7);
+    const {x,y}=path.getPointAtLength(f*len);
+    gradient.setAttribute('cx',x);gradient.setAttribute('cy',y);
+    path.nextElementSibling.style.opacity=Math.min(1,f*12,(1-f)*12);
+    ports.forEach((port,j)=>port.style.fillOpacity=.48+.52*Math.exp(-((t-j*4.7)**2)*6))
+   });
+   frame=requestAnimationFrame(light)
+  }
+  function sync(){
+   cancelAnimationFrame(frame);
+   const live=desktop.matches&&!motion.matches&&isHome()&&!systems.hidden&&!document.hidden;
+   layer.classList.toggle('still',!live);
+   if(live)frame=requestAnimationFrame(light)
+  }
+  const resize=new ResizeObserver(route);
+  resize.observe(systems);
+  for(const label of systems.querySelectorAll('.captionHot'))resize.observe(label);
+  motion.addEventListener('change',sync);
+  desktop.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  addEventListener('hashchange',sync);
+  new MutationObserver(sync).observe(systems,{attributes:true,attributeFilter:['hidden']});
+ }
+ const svgNS='http://www.w3.org/2000/svg';
+ 
+ const emblems=[
+  'M4 5l12 9 12-9v6l-12 9L4 11z M6 18l10 8 10-8 M11 7V2m10 5V2 M16 9V1',
+  'M10 3l6 3.5v7L10 17l-6-3.5v-7zM22 3l6 3.5v7L22 17l-6-3.5v-7zM10 17l6 3.5v7L10 31l-6-3.5v-7zM22 17l6 3.5v7L22 31l-6-3.5v-7z',
+  'M6 22C-4 17 20 1 27 9M27 14C28 19 18 26 10 25M9 10Q7 6 10 5Q15 1 22 17M21 24Q22 32 14 24M4 21a2.5 2.5 0 1 0 .1 0M27 9a2.5 2.5 0 1 0 .1 0M20 20a2.5 2.5 0 1 0 .1 0M16 14a2 2 0 1 0 .1 0',
+  'M16 2L28 7V16Q27 24 16 30Q5 24 4 16V7Z M16 7L20 13L16 20L12 13Z M8 12L9 18L16 24L23 18L24 12',
+  'M3 9L16 2L29 9V23L16 30L3 23Z M3 9L16 16L29 9M16 16V30M9 6L23 13M23 6L9 13M3 16L16 23L29 16'
+ ];
+ function glyph(index){
+  const icon=document.createElementNS(svgNS,'svg');
+  icon.setAttribute('viewBox','0 0 32 32');icon.setAttribute('aria-hidden','true');
+  icon.innerHTML='<path fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" d="'+emblems[index]+'"/>';
+  return icon
+ }
  for(const [i,[x,y,r,lx,ly,lw]] of stars.entries()){
   const e=node('button','sysTarget');
   e.id='atlasStar'+i;e.type='button';
@@ -6835,9 +7011,10 @@ if(['#battle','#simNotes'].includes(location.hash))loadBattle();
   const light=node('span','sunHot'),label=node('span','captionHot');
   place(light,x*100/W,y*100/H);place(label,lx*100/W,ly*100/H);
   light.style.width=2*r*100/W+'%';
-  label.style.width=lw*100/W+'%';
+  
+  label.append(glyph(i),node('b','branchName',groups[i].label),node('i','branchArrow','→'));
   e.append(light,label);systems.append(e);triggers.push(e);
-  e.onclick=()=>{if(active===null){history.pushState({...history.state,starMap:i},'',location.href);render(i,true)}}
+  e.onclick=()=>{if(active===null){history.pushState({...history.state,starMap:i,fromGalaxy:true},'',location.href);render(i,true)}}
  }
  let active=null,previousPlanet=null,zoomAnimation;
  function isHome(){return ['','#home','#top'].includes(location.hash)}
@@ -6848,6 +7025,7 @@ if(['#battle','#simNotes'].includes(location.hash))loadBattle();
   if(focusIndex===null)return;
   const [x,y,r]=stars[focusIndex];
   const inward=i!==null;
+  chart.classList.toggle('inSystem',inward);
   zoomAnimation?.cancel();
   const zoom='translate('+(focusX-50)+'vw,'+(focusY-50)+'dvh) translate('+(50-x*100/W)+'%,'+(50-y*100/H)+'%) scale('+(122/r)+')';
   scene.style.transformOrigin=x*100/W+'% '+y*100/H+'%';
@@ -6855,7 +7033,7 @@ if(['#battle','#simNotes'].includes(location.hash))loadBattle();
   const frames=[{transform:'none',opacity:1},{transform:zoom,opacity:0}];
   scene.style.transform=inward?zoom:'none';
   scene.style.opacity=inward?0:1;
-  if(motion)zoomAnimation=scene.animate(inward?frames:frames.reverse(),{duration:850,easing:'cubic-bezier(.4,0,.2,1)'});
+  if(motion)zoomAnimation=scene.animate(inward?frames:frames.reverse(),{duration:1090,easing:'cubic-bezier(.42,0,.18,1)'});
   systems.hidden=inward;
   closeup.hidden=!inward;
   if(!inward){
@@ -6876,28 +7054,43 @@ if(['#battle','#simNotes'].includes(location.hash))loadBattle();
   closeup.innerHTML=svg.replace('0 0 1586 992','0 0 100 100')+
     '<g transform="translate('+focusX+' '+focusY+') matrix(1 '+slope+' 0 1 0 0)">'+rings.join('')+'</g></svg>';
   const sun=node('div','sunSurface'),tag=node('span','solarTitle',system.label);
-  sun.setAttribute('aria-hidden','true');crop(sun,[x,y,r*1.78]);place(sun,focusX,focusY);place(tag,focusX,focusY+11);
+  sun.setAttribute('aria-hidden','true');surface(sun,17+i);
+  sun.style.setProperty('--diameter',[12.5,10,14,11,12][i]+'vh');
+  sun.style.setProperty('--corona',['#ff9b32','#5299ff','#71ff98','#c371ff','#54f6ff'][i]);
+  place(sun,focusX,focusY);place(tag,focusX,focusY+11);
+  tag.prepend(glyph(i));
   closeup.append(origin,sun,tag);
   for(const [j,a] of system.links.entries()){
    const [u,v,d]=project(coords[j]);
    const planet=node('span','globe'),caption=node('span','worldTitle',a.querySelector('b').textContent);
-   crop(planet,worlds[textures[i][j]]);
+   const cell=textures[i][j];
+   surface(planet,cell);
 
    const link=node('a','world');
+   if(cell===10)link.classList.add('rings');
    if(coords[j][3])caption.classList.add('aboveOrbit');
    link.href=a.hash;place(link,u,v);
    link.style.setProperty('--size',d+'vh');
+   link.style.setProperty('--worldWidth',d*.63+'vw');
    // Фототекстуры освещены сверху слева. Поворачиваем терминатор к светилу.
-   const angle=Math.atan2((focusY-v)*H,(focusX-u)*W);
-   planet.style.rotate=(angle*180/Math.PI+145)+'deg';
+   function directLight(){
+    const angle=Math.atan2((focusY-v)*innerHeight,(focusX-u)*innerWidth);
+    planet.style.rotate=(angle*180/Math.PI+148)+'deg';
+   }
+   directLight();
+   link.directLight=directLight;
    link.append(planet,caption);closeup.append(link);
    link.onclick=()=>{previousPlanet=link}
   }
-  if(motion)closeup.animate([{opacity:0},{opacity:1}],{duration:490,delay:320,fill:'backwards'});
+  if(motion)closeup.animate([{opacity:0},{opacity:1}],{duration:650,delay:360,fill:'backwards'});
   origin.focus({preventScroll:true})
  }
  function resume(){
   if(!desktop.matches||!isHome())return;
+  // Ссылка из шапки создаёт новую запись истории. В Edge popstate предшествует hashchange.
+  if(active!==null&&previousPlanet?.isConnected&&history.state?.starMap==null){
+   history.replaceState({...history.state,starMap:active,fromGalaxy:false},'')
+  }
   const id=history.state?.starMap;
   const next=groups[id]?id:null;
   if(next!==active)render(next,true);
@@ -6910,14 +7103,13 @@ if(['#battle','#simNotes'].includes(location.hash))loadBattle();
   }
   previousPlanet=null
  }
- origin.onclick=()=>history.back();
- addEventListener('popstate',resume);
- addEventListener('hashchange',()=>{
-  if(desktop.matches&&isHome()&&active!==null&&history.state?.starMap==null){
-   history.replaceState({...history.state,starMap:active},'')
-  }
+ origin.onclick=()=>{
+  if(history.state?.fromGalaxy){history.back();return}
+  history.pushState({...history.state,starMap:null},'',location.href);
   resume()
- });
+ };
+ addEventListener('popstate',resume);
+ addEventListener('hashchange',resume);
  chart.addEventListener('keydown',e=>{
   if(!desktop.matches)return;
   const controls=active===null?triggers:[origin,...closeup.querySelectorAll('a')];
@@ -6935,6 +7127,8 @@ if(['#battle','#simNotes'].includes(location.hash))loadBattle();
    e.preventDefault();origin.click()
   }
  });
+ addEventListener('resize',()=>{if(active!==null)closeup.querySelectorAll('a.world').forEach(a=>a.directLight())});
+ channelLights();
  desktop.addEventListener('change',adapt);
  adapt()
 })();</script></html>
